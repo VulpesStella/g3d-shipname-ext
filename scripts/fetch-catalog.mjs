@@ -1,5 +1,6 @@
-// Scrapes the gamemodels3d.com vehicle catalogues used for coverage checks and
-// for the lists in README/CHANGELOG. Writes data/catalog/gamemodels3d.json.
+// Scrapes the gamemodels3d.com vehicle catalogues used for coverage checks.
+// Writes .development/catalog/gamemodels3d.json (development artifact, not
+// committed).
 //
 // The catalogue is NOT needed at runtime: it only tells us which ship indexes
 // currently exist on the site so `build-data` can report missing names.
@@ -135,6 +136,6 @@ const output = {
   branches,
 };
 
-await mkdir('data/catalog', { recursive: true });
-await writeFile('data/catalog/gamemodels3d.json', JSON.stringify(output, null, 1), 'utf8');
-console.log('wrote data/catalog/gamemodels3d.json');
+await mkdir('.development/catalog', { recursive: true });
+await writeFile('.development/catalog/gamemodels3d.json', JSON.stringify(output, null, 1), 'utf8');
+console.log('wrote .development/catalog/gamemodels3d.json');

@@ -202,7 +202,7 @@ async function latestCommit(repo, branch) {
 }
 
 async function readCatalogueIds() {
-  const path = 'data/catalog/gamemodels3d.json';
+  const path = '.development/catalog/gamemodels3d.json';
   if (!existsSync(path)) {
     console.warn(`note: ${path} not found, skipping coverage report (run fetch-catalog first)`);
     return null;

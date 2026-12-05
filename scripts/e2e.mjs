@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 const HEADED = process.argv.includes('--headed');
 const EXTENSION_MODE = process.argv.includes('--extension');
 const EXTENSION_DIR = 'dist/extension';
-const SCREENSHOT_DIR = '.development/e2e';
+const SCREENSHOT_DIR = 'test-results/e2e';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
@@ -229,7 +229,7 @@ async function runUserscriptChecks() {
 async function runExtensionChecks() {
   assert.ok(existsSync(`${EXTENSION_DIR}/manifest.json`), 'run scripts/build.mjs first');
   const launch = (headless) =>
-    chromium.launchPersistentContext('.development/chrome-profile', {
+    chromium.launchPersistentContext('test-results/chrome-profile', {
       headless,
       args: [
         `--disable-extensions-except=${process.cwd()}\\dist\\extension`,

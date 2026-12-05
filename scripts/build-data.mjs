@@ -2,9 +2,9 @@
 // committed localisation snapshots in data/.
 //
 // Data sources
-//  - data/wows/zh-CN.json : official WGC "zh_sg" (Singapore Simplified Chinese)
-//    ship names. The regular WGC "zh" locale mirrors the CN-server names that
-//    gamemodels3d already shows, so it is not used.
+//  - data/wows/zh-CN.json : official WGC ship names, primarily from the
+//    "zh_sg" (Singapore Simplified Chinese) locale with CN/Japanese locale
+//    fallbacks for collaboration ships. Already a final Simplified Chinese map.
 //  - data/lesta/<lang>.json : LocalizedKorabli Mir Korabley localisations keyed
 //    by the Lesta ship index that gamemodels3d uses on its Mir Korabley branch.
 //
@@ -12,7 +12,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname } from 'node:path';
-import * as OpenCC from 'opencc-js';
 
 const WOWS_LANGUAGES = ['zh-CN'];
 const LESTA_LANGUAGES = ['zh-CN', 'zh-TW', 'en', 'de', 'es', 'ja'];
@@ -20,19 +19,7 @@ const LESTA_LANGUAGES = ['zh-CN', 'zh-TW', 'en', 'de', 'es', 'ja'];
 /** gamemodels3d sorts the Japanese (js) and Pan-Asian (zs) ships into these id prefixes. */
 const WOWS_FIXED_PREFIX = /^pj|^pz/;
 
-/**
- * Japanese submarine designations stay latin in the official Chinese
- * localisation and in the community; do not convert them to 伊56.
- */
-const JP_LATIN_NAMES = {
-  pjss518: 'I-56',
-  pjss720: "I-56 '44",
-  pjsx701: 'ARP I-401',
-  pjsx702: 'ARP I-401',
-};
-
 const OUTPUT = 'src/generated/names.ts';
-const jpToCn = OpenCC.Converter({ from: 'jp', to: 'cn' });
 
 const problems = [];
 const warnings = [];
@@ -54,19 +41,6 @@ async function readJson(path) {
     problem(`cannot read ${path}: ${error.message}`);
     return null;
   }
-}
-
-function hasCjk(value) {
-  return /[\u3400-\u9fff]/.test(value ?? '');
-}
-
-const CJK_RUN_RE = /[\u3400-\u9fff]+/g;
-
-/** A name counts as "already translated" when it has a multi-character CJK word. */
-function looksTranslated(value) {
-  if (!hasCjk(value)) return false;
-  const runs = (value ?? '').match(CJK_RUN_RE) ?? [];
-  return runs.some((run) => run.length >= 2);
 }
 
 function sanitiseNames(raw, source) {
@@ -97,15 +71,6 @@ function sanitiseNames(raw, source) {
   return result;
 }
 
-/** Converts a Japanese name to Simplified Chinese and normalises ARP/AL prefixes. */
-function japaneseNameToChinese(japanese) {
-  const converted = jpToCn(japanese)
-    .replace(/\u30fb/g, '\u00b7')
-    .replace(/^(ARP|AL|HSF|BA|HND|STAR)\s+/i, '$1')
-    .trim();
-  return converted;
-}
-
 // ---------------------------------------------------------------------------
 // Load snapshots
 // ---------------------------------------------------------------------------
@@ -133,47 +98,27 @@ for (const language of LESTA_LANGUAGES) {
 }
 
 // ---------------------------------------------------------------------------
-// Optional catalogue (gamemodels3d scrape) used for coverage + sanity checks.
+// Optional development catalogue (gamemodels3d scrape) used for coverage and
+// sanity checks. Generate it with `node scripts/fetch-catalog.mjs`.
 // ---------------------------------------------------------------------------
-const cataloguePath = 'data/catalog/gamemodels3d.json';
+const cataloguePath = '.development/catalog/gamemodels3d.json';
 const catalogue = existsSync(cataloguePath) ? await readJson(cataloguePath) : null;
 if (!catalogue) {
-  console.log('note: data/catalog/gamemodels3d.json not found, skipping coverage checks');
+  console.log('note: .development/catalog/gamemodels3d.json not found, skipping coverage checks');
 }
 const wowsCatalogue = catalogue?.branches?.worldofwarships ?? null;
 
 // ---------------------------------------------------------------------------
 // World of Warships: fix the CN-server harmonised Japanese / Pan-Asian names.
 // Other ships keep the site's own (CN-client) names because only those two
-// groups are systematically wrong.
+// groups are systematically wrong. data/wows/zh-CN.json already contains the
+// final Simplified Chinese names (zh_sg primary, zh/ja fallbacks for collab
+// ships), so only the two affected id groups are taken from it.
 // ---------------------------------------------------------------------------
 const wowsNames = {};
 if (wowsSource) {
-  for (const [id, zhSgName] of Object.entries(wowsSource.names)) {
+  for (const [id, name] of Object.entries(wowsSource.names)) {
     if (!WOWS_FIXED_PREFIX.test(id)) continue;
-    const siteName = wowsCatalogue?.[id]?.siteZh ?? null;
-    const siteJapanese = wowsCatalogue?.[id]?.siteJa ?? null;
-
-    let name = null;
-    if (JP_LATIN_NAMES[id]) {
-      name = JP_LATIN_NAMES[id];
-    } else if (hasCjk(zhSgName)) {
-      // The official SG Simplified Chinese locale has a proper translation.
-      name = zhSgName;
-    } else if (siteJapanese && hasCjk(siteJapanese)) {
-      // Collab/ARP ships are left untranslated in zh_sg; the Japanese name is
-      // the best source (e.g. ARP Kongō -> ARP 金刚).
-      name = japaneseNameToChinese(siteJapanese);
-    } else if (looksTranslated(siteName)) {
-      // Event ships such as Ignis Purgatio keep their hand-translated CN name.
-      name = siteName;
-    } else if (siteName) {
-      // Official code names such as ARP I-401 or I-56.
-      name = siteName;
-    } else {
-      warn(`no proper name found for ${id} (${zhSgName}); keeping site name`);
-      name = zhSgName;
-    }
     wowsNames[id] = name;
   }
   const fixedCount = Object.keys(wowsNames).length;
@@ -198,6 +143,8 @@ const samples = [
   ['worldofwarships', 'zh-CN', 'pjsd012', ['岛风']],
   ['worldofwarships', 'zh-CN', 'pzsd104', ['沈阳']],
   ['worldofwarships', 'zh-CN', 'pjsd728', ['时雨']],
+  ['worldofwarships', 'zh-CN', 'pjsb700', ['ARP大和']],
+  ['worldofwarships', 'zh-CN', 'pjsb878', ['炼狱烈焰']],
   ['mirkorabley', 'zh-CN', 'pjsb018', ['大和']],
   ['mirkorabley', 'en', 'pjsb018', ['Yamato']],
   ['mirkorabley', 'ja', 'pjsb018', ['大和']],

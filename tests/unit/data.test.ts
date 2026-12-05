@@ -7,7 +7,7 @@ const WOWS_LANGUAGES: TargetLanguage[] = ['zh-CN'];
 const LESTA_LANGUAGES: TargetLanguage[] = ['zh-CN', 'zh-TW', 'en', 'de', 'es', 'ja'];
 
 function loadCatalogue(): any {
-  const path = 'data/catalog/gamemodels3d.json';
+  const path = '.development/catalog/gamemodels3d.json';
   if (!existsSync(path)) return null;
   return JSON.parse(readFileSync(path, 'utf8'));
 }

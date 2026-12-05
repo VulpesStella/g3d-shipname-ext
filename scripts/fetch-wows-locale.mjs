@@ -1,24 +1,30 @@
-// Downloads the official World of Warships (WGC) locale package and extracts
-// the Singapore Simplified Chinese (`zh_sg`) ship names. Writes
-// data/wows/zh-CN.json.
+// Downloads the official World of Warships (WGC) locale packages and builds the
+// Simplified Chinese ship-name snapshot used by the plugin.
 //
-// The regular WGC `zh` locale contains the CN-server harmonised names that
-// gamemodels3d already shows, so it is deliberately NOT used.
+// Primary source is the `zh_sg` (Singapore Simplified Chinese) locale: the
+// regular `zh` locale carries the CN-server harmonised names that
+// gamemodels3d already shows and must not be used as the primary source.
+// `zh_sg` leaves some collaboration ships untranslated, so the CN locale is
+// used only when it has a real multi-character translation, and the Japanese
+// locale supplies the Japanese ship names (converted to Simplified Chinese)
+// for the ARP/AL/HSF variants.
 //
 // Requires the Rust toolchain and:
 //   cargo install gc-download --locked
 //
 // Usage:
-//   node scripts/fetch-wows-locale.mjs            # download + extract + write
-//   node scripts/fetch-wows-locale.mjs --mo FILE  # parse an existing global.mo
-//   node scripts/fetch-wows-locale.mjs --list-locales
+//   node scripts/fetch-wows-locale.mjs                 # download + extract + write
+//   node scripts/fetch-wows-locale.mjs --mo FILE       # parse an existing zh_sg .mo
+//   node scripts/fetch-wows-locale.mjs --list-locales  # list locale files only
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import * as OpenCC from 'opencc-js';
 import { parseMo } from './lib/mo.mjs';
 
 const GAME = 'WOWS.WW.PRODUCTION';
-const TARGET_LOCALE = 'zh_sg';
+const PRIMARY_LOCALE = 'zh_sg';
+const FALLBACK_LOCALES = ['zh', 'ja'];
 const DOWNLOAD_DIR = '.development/wows-locale';
 const OUTPUT = 'data/wows/zh-CN.json';
 
@@ -26,6 +32,17 @@ const OUTPUT = 'data/wows/zh-CN.json';
 // code check rejects battle-mode keys such as IDS_PCVE004.
 const SHIP_KEY_RE = /^IDS_(P[A-Z]{3}\d{3,4})$/;
 const NATION_CODES = new Set(['AS', 'BS', 'FS', 'GS', 'HS', 'IS', 'JS', 'RS', 'SS', 'US', 'VS', 'WS', 'XS', 'ZS']);
+
+// Japanese submarine designations and collab ships stay Latin in the Chinese
+// community even though the Japanese locale spells submarines with 伊.
+const KEEP_LATIN = {
+  pjss518: 'I-56',
+  pjss720: "I-56 '44",
+  pjsx701: 'ARP I-401',
+  pjsx702: 'ARP I-401',
+};
+
+const jpToCn = OpenCC.Converter({ from: 'jp', to: 'cn' });
 
 const args = process.argv.slice(2);
 const moArgumentIndex = args.indexOf('--mo');
@@ -35,14 +52,15 @@ const listLocales = args.includes('--list-locales');
 await main();
 
 async function main() {
-  let moBytes;
+  let primaryBytes;
+  let zhBytes = null;
+  let jaBytes = null;
   let gameVersion = null;
-  let buildId = null;
   let localeFiles = [];
 
   if (explicitMo) {
-    moBytes = await readFile(explicitMo);
-    console.log(`using ${explicitMo}`);
+    primaryBytes = await readFile(explicitMo);
+    console.log(`using ${explicitMo} (fallback locales unavailable in --mo mode)`);
   } else {
     const gcDownload = findGcDownload();
     console.log(`using ${gcDownload}`);
@@ -55,58 +73,71 @@ async function main() {
     const list = runCommand(gcDownload, ['-b', 'wgc', 'list', GAME]);
     const versionMatch = list.match(/Latest version:\s+(\S+)/i);
     gameVersion = versionMatch?.[1] ?? null;
-    buildId = gameVersion?.split('.').pop() ?? null;
+    const buildId = gameVersion?.split('.').pop() ?? null;
     console.log(`game version: ${gameVersion ?? 'unknown'}`);
 
     const index = runCommand(gcDownload, ['-b', 'wgc', 'extract', GAME, 'locale', '--list']);
     localeFiles = parseLocaleIndex(index);
-    console.log(`locale package contains ${localeFiles.length} files (${localeFiles.filter((f) => f.endsWith('global.mo')).length} global.mo)`);
+    const globalMoCount = localeFiles.filter((file) => file.endsWith('global.mo')).length;
+    console.log(`locale package contains ${localeFiles.length} files (${globalMoCount} global.mo)`);
     if (listLocales) {
-      for (const file of localeFiles.filter((f) => f.endsWith('global.mo'))) console.log(`  ${file}`);
+      for (const file of localeFiles) console.log(`  ${file}`);
       return;
     }
 
-    const moPath = chooseLocaleFile(localeFiles, buildId);
-    console.log(`extracting ${moPath}`);
-    await mkdir(DOWNLOAD_DIR, { recursive: true });
-    runCommand(gcDownload, [
-      '-b',
-      'wgc',
-      'extract',
-      GAME,
-      'locale',
-      moPath,
-      '-d',
-      DOWNLOAD_DIR,
-    ]);
-    const extracted = `${DOWNLOAD_DIR}/${moPath}`.replace(/\\/g, '/');
-    if (!existsSync(extracted)) throw new Error(`expected extracted file at ${extracted}`);
-    moBytes = await readFile(extracted);
+    const extract = async (locale, required) => {
+      const path = chooseLocaleFile(localeFiles, buildId, locale);
+      if (!path) {
+        if (required) throw new Error(`no ${locale} global.mo in the locale package`);
+        console.warn(`warning: no ${locale} global.mo in the locale package; skipping fallback`);
+        return null;
+      }
+      console.log(`extracting ${path}`);
+      runCommand(gcDownload, ['-b', 'wgc', 'extract', GAME, 'locale', path, '-d', DOWNLOAD_DIR]);
+      const extracted = `${DOWNLOAD_DIR}/${path}`.replace(/\\/g, '/');
+      if (!existsSync(extracted)) throw new Error(`expected extracted file at ${extracted}`);
+      return readFile(extracted);
+    };
+
+    primaryBytes = await extract(PRIMARY_LOCALE, true);
+    for (const locale of FALLBACK_LOCALES) {
+      if (locale === 'zh') zhBytes = await extract(locale, false);
+      if (locale === 'ja') jaBytes = await extract(locale, false);
+    }
   }
 
   if (listLocales) {
-    console.log(localeFiles.filter((file) => file.endsWith('global.mo')).join('\n'));
+    for (const file of localeFiles) console.log(file);
     return;
   }
 
-  const entries = parseMo(moBytes instanceof Buffer ? new Uint8Array(moBytes) : moBytes);
-  console.log(`parsed ${entries.size} gettext entries`);
+  const primary = extractShipNames(parseMo(toBytes(primaryBytes)));
+  const zh = zhBytes ? extractShipNames(parseMo(toBytes(zhBytes))) : {};
+  const ja = jaBytes ? extractShipNames(parseMo(toBytes(jaBytes))) : {};
+  console.log(`names: zh_sg=${Object.keys(primary).length}, zh=${Object.keys(zh).length}, ja=${Object.keys(ja).length}`);
 
-  const allNames = extractShipNames(entries);
-  const allCount = Object.keys(allNames).length;
-
-  const catalogueIds = await readCatalogueIds();
   const names = {};
-  let filteredOut = 0;
-  for (const [id, name] of Object.entries(allNames)) {
-    if (catalogueIds && !catalogueIds.has(id)) {
-      filteredOut += 1;
-      continue;
+  const sources = { zh_sg: 0, zh: 0, ja: 0 };
+  for (const [id, zhSgName] of Object.entries(primary)) {
+    let name = null;
+    if (KEEP_LATIN[id]) {
+      name = KEEP_LATIN[id];
+    } else if (hasCjk(zhSgName)) {
+      name = zhSgName;
+      sources.zh_sg += 1;
+    } else if (looksTranslated(zh[id])) {
+      name = zh[id];
+      sources.zh += 1;
+    } else if (hasCjk(ja[id])) {
+      name = japaneseNameToChinese(ja[id]);
+      sources.ja += 1;
+    } else {
+      name = zhSgName;
+      sources.zh_sg += 1;
     }
     names[id] = name;
   }
-  const count = Object.keys(names).length;
-  console.log(`ship names: ${allCount} total, ${count} written` + (filteredOut ? ` (${filteredOut} not in the g3d catalogue)` : ''));
+  console.log(`sources: zh_sg=${sources.zh_sg}, zh fallback=${sources.zh}, ja fallback=${sources.ja}`);
 
   // --- Sanity checks: proper names, not the harmonised CN-server ones. ------
   const sampleExpectations = [
@@ -114,6 +145,8 @@ async function main() {
     ['pjsd012', ['岛风']],
     ['pjsd598', ['朝潮B']],
     ['pzsd104', ['沈阳']],
+    ['pjsb700', ['ARP大和']],
+    ['pjsb878', ['炼狱烈焰']],
   ];
   for (const [id, expected] of sampleExpectations) {
     const actual = names[id];
@@ -128,6 +161,7 @@ async function main() {
     console.warn(`warning: ${harmonisedLeft.length} single-character Japanese names remain; is this really zh_sg?`);
   }
 
+  const catalogueIds = await readCatalogueIds();
   if (catalogueIds) {
     const missing = [...catalogueIds].filter((id) => !(id in names));
     console.log(`catalogue coverage: ${catalogueIds.size - missing.length}/${catalogueIds.size}`);
@@ -140,7 +174,8 @@ async function main() {
     sourceGame: GAME,
     sourceUrl: 'https://wargaming.net/',
     gameVersion,
-    locale: TARGET_LOCALE,
+    locales: [PRIMARY_LOCALE, ...FALLBACK_LOCALES],
+    primaryLocale: PRIMARY_LOCALE,
     license: 'Game data (fan localization aid; ship names only)',
     fetchedAt: new Date().toISOString().slice(0, 10),
     names,
@@ -152,7 +187,11 @@ async function main() {
 }
 
 function findGcDownload() {
-  const candidates = [process.env.GC_DOWNLOAD, 'gc-download', `${process.env.USERPROFILE}\\.cargo\\bin\\gc-download.exe`].filter(Boolean);
+  const candidates = [
+    process.env.GC_DOWNLOAD,
+    'gc-download',
+    `${process.env.USERPROFILE}\\.cargo\\bin\\gc-download.exe`,
+  ].filter(Boolean);
   for (const candidate of candidates) {
     try {
       execFileSync(candidate, ['--help'], { stdio: 'pipe' });
@@ -163,12 +202,38 @@ function findGcDownload() {
   }
   throw new Error(
     'gc-download not found. Install it with: cargo install gc-download --locked\n' +
-      'Or pass an existing global.mo with --mo FILE.',
+      'Or pass an existing zh_sg global.mo with --mo FILE.',
   );
 }
 
-function runCommand(file, args) {
-  return execFileSync(file, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15 * 60 * 1000 });
+function runCommand(file, commandArgs) {
+  return execFileSync(file, commandArgs, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    timeout: 15 * 60 * 1000,
+  });
+}
+
+function toBytes(buffer) {
+  return buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+}
+
+function hasCjk(value) {
+  return /[\u3400-\u9fff]/.test(value ?? '');
+}
+
+/** A name counts as translated when it has a multi-character CJK word. */
+function looksTranslated(value) {
+  if (!hasCjk(value)) return false;
+  return (value.match(/[\u3400-\u9fff]+/g) ?? []).some((run) => run.length >= 2);
+}
+
+/** Converts a Japanese name to Simplified Chinese and normalises ARP/AL prefixes. */
+function japaneseNameToChinese(japanese) {
+  return jpToCn(japanese)
+    .replace(/\u30fb/g, '\u00b7')
+    .replace(/^(ARP|AL|HSF|BA|HND|STAR)\s+/i, '$1')
+    .trim();
 }
 
 function parseLocaleIndex(text) {
@@ -180,11 +245,9 @@ function parseLocaleIndex(text) {
   return files;
 }
 
-function chooseLocaleFile(files, buildId) {
-  const matching = files.filter((file) => file.includes(`/res/texts/${TARGET_LOCALE}/`));
-  if (matching.length === 0) {
-    throw new Error(`no ${TARGET_LOCALE} global.mo in the locale package`);
-  }
+function chooseLocaleFile(files, buildId, locale) {
+  const matching = files.filter((file) => file.includes(`/res/texts/${locale}/`));
+  if (matching.length === 0) return null;
   const preferred = buildId ? matching.find((file) => file.includes(`/bin/${buildId}/`)) : null;
   if (preferred) return preferred;
   // Fall back to the file with the numerically highest build directory.
@@ -207,9 +270,9 @@ function extractShipNames(entries) {
 }
 
 async function readCatalogueIds() {
-  const path = 'data/catalog/gamemodels3d.json';
+  const path = '.development/catalog/gamemodels3d.json';
   if (!existsSync(path)) {
-    console.warn(`note: ${path} not found; keeping every ship name from the locale`);
+    console.warn(`note: ${path} not found, skipping coverage report (run fetch-catalog first)`);
     return null;
   }
   const catalogue = JSON.parse(await readFile(path, 'utf8'));
