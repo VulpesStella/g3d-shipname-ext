@@ -33,10 +33,10 @@ const userscriptBanner = `// ==UserScript==
 // @name:en      GameModels3D Ship Name Localization
 // @namespace    g3d-wows-zh
 // @version      ${version}
-// @description  修正 gamemodels3d.com 战舰世界 / 米尔科拉布利分支的舰名，使用游戏客户端本地化译名（简体中文、繁体中文、英语、德语、西班牙语、日语）。
+// @description  修正 gamemodels3d.com 上 World of Warships / Mir Korabley 分支的舰名，使用游戏客户端本地化译名（简体中文、繁体中文、英语、德语、西班牙语、日语）。
 // @description:en  Fixes ship names on gamemodels3d.com for the World of Warships / Mir Korabley branches using game client localizations.
 // @author       g3d-wows-zh contributors
-// @license      MIT
+// @license      CC BY-NC-SA 4.0
 // @match        https://gamemodels3d.com/*
 // @match        https://www.gamemodels3d.com/*
 // @run-at       document-start
@@ -72,7 +72,7 @@ const manifest = {
   short_name: 'g3d 舰名',
   version,
   description:
-    '修正 gamemodels3d.com 战舰世界 / 米尔科拉布利分支的舰名，使用游戏客户端的官方本地化译名。',
+    '修正 gamemodels3d.com 上 World of Warships / Mir Korabley 分支的舰名，使用游戏客户端的官方本地化译名。',
   minimum_chrome_version: '111',
   icons: {
     '16': 'icons/icon16.png',

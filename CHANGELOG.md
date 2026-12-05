@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation for running the plugin from mainland China without stores or
   third-party CDNs.
 
+### Changed
+
+- Relicensed the project under CC BY-NC-SA 4.0.
+- README now targets end users; build and data-refresh instructions moved to
+  CONTRIBUTING.md.
+- Documentation and userscript/extension metadata use the original game names
+  (World of Warships, Mir Korabley).
+
+### Removed
+
+- Development artifacts are no longer kept in the repository.
+- The gamemodels3d vehicle catalogue snapshot is now generated on demand into
+  the ignored .development directory instead of being committed.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
@@ -31,4 +45,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CN-server harmonised ship names such as `鲸`, `芒` and `沈安` shown on the World of Warships branch.
 - Missing translations for Mir Korabley ships that the site leaves untranslated.
 - Ship names in vehicle page menus, hull module labels, browser titles, meta descriptions and encyclopedia descriptions now stay localised after the 3D viewer re-renders.
-

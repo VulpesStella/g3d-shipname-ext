@@ -7,8 +7,8 @@ const resolver = (siteLanguage: string) => new NameResolver(TEST_NAMES, siteLang
 
 function setupVehiclePage(currentName: string): void {
   document.documentElement.lang = 'zh-cn';
-  document.head.innerHTML = `<meta name="description" content="战舰世界 : 日本 : 战列舰 : ${currentName}">`;
-  document.title = `${currentName} : 战舰世界 : 日本 : 战列舰`;
+  document.head.innerHTML = `<meta name="description" content="World of Warships : 日本 : 战列舰 : ${currentName}">`;
+  document.title = `${currentName} : World of Warships : 日本 : 战列舰`;
   document.body.innerHTML = `
     <div class='page'>
       <div class='page-header'>
@@ -69,9 +69,9 @@ describe('vehicle detail pages', () => {
     page.onDomReady();
 
     expect(document.querySelector('h1.pagetitle')?.textContent).toBe('大和');
-    expect(document.title).toBe('大和 : 战舰世界 : 日本 : 战列舰');
+    expect(document.title).toBe('大和 : World of Warships : 日本 : 战列舰');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-      '战舰世界 : 日本 : 战列舰 : 大和',
+      'World of Warships : 日本 : 战列舰 : 大和',
     );
     expect(document.querySelector('li.mainmenu-item')?.textContent).toContain('大和');
     expect(document.querySelector('#modificator_page_modules p')?.textContent).toBe('大和');
@@ -117,7 +117,7 @@ describe('vehicle detail pages', () => {
 
   it('does not apply the Mir Korabley hull-label rule to the CN-server branch', () => {
     document.documentElement.lang = 'zh-cn';
-    document.title = '鲸 : 战舰世界 : 日本 : 战列舰';
+    document.title = '鲸 : World of Warships : 日本 : 战列舰';
     document.body.innerHTML = `
       <div class='page-content'>
         <h1 class='pagetitle'>鲸</h1>
@@ -139,7 +139,7 @@ describe('vehicle detail pages', () => {
 
   it('patches Mir Korabley hull module labels that come from the game data', () => {
     document.documentElement.lang = 'zh-cn';
-    document.title = '鳝 (金) : 战舰世界 : 日本 : 战列舰';
+    document.title = '鳝 (金) : World of Warships : 日本 : 战列舰';
     document.body.innerHTML = `
       <div class='page-content'>
         <h1 class='pagetitle'>鳝 (金)</h1>
