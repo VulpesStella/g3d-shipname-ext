@@ -24,13 +24,13 @@ README 提供简体中文、英语、德语、西班牙语、日语版本（`REA
 ## 数据快照
 
 - `data/wows/zh-CN.json`：WGC 客户端 `zh_sg`（新加坡简体中文）官方舰名。WGC 的 `zh` 语言包与国服和谐名一致，不能使用。
-- `data/lesta/*.json`：LocalizedKorabli 各语言舰名，按 Lesta 舰船索引存储。
+- `data/lesta/*.json`：LocalizedKorabli 各语言舰名，按 Lesta 战舰索引存储。
 - 快照由脚本生成后提交，译名变化可以直接用 `git diff` 审查。
 
 ## 刷新数据
 
 ```bash
-pnpm fetch-catalog   # 可选：抓取站点舰船目录用于覆盖率检查（写入 .development/）
+pnpm fetch-catalog   # 可选：抓取站点战舰目录用于覆盖率检查（写入 .development/）
 pnpm fetch-lesta     # 下载 LocalizedKorabli 各语言 .po，写入 data/lesta/
 pnpm fetch-wows      # 用 gc-download 提取 WGC zh_sg locale，写入 data/wows/
 pnpm build-data

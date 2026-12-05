@@ -10,10 +10,10 @@
 
 ## 功能
 
-- World of Warships 与国服分支：简体中文界面下修正日本、泛亚舰船的国服和谐名（`鲸` → `大和`、`沈安` → `沈阳`）。
-- Mir Korabley：按 Lesta 客户端的舰船索引修正错误套用的 WoWs 舰名（`鳝 (金)` → `HND雷兽`），并补全站点未翻译的舰名。
+- World of Warships 与国服分支：简体中文界面下修正日本、泛亚战舰的国服和谐名（`鲸` → `大和`、`沈安` → `沈阳`）。
+- Mir Korabley：按 Lesta 客户端的战舰索引修正错误套用的 WoWs 舰名（`鳝 (金)` → `HND雷兽`），并补全站点未翻译的舰名。
 - Mir Korabley 支持简体中文、繁体中文、英语、德语、西班牙语、日语，跟随站点界面语言。
-- 覆盖舰船列表、舰船详情、更新日志和站内搜索结果；3D 查看器重新渲染后舰名仍保持正确。
+- 覆盖战舰列表、战舰详情、更新日志和站内搜索结果；3D 查看器重新渲染后舰名仍保持正确。
 
 ## 安装
 
@@ -36,12 +36,12 @@
 ## 说明
 
 - 只修正舰名；站点因索引映射错误显示的其他数据（描述、模型等）不会修改。
-- 未收录在数据快照中的新舰船保持站点原名。
+- 未收录在数据快照中的新战舰保持站点原名。
 - 与 gamemodels3d.com、Wargaming、Lesta Studio、LocalizedKorabli 均无隶属关系。
 
 ## 致谢
 
-- 前人的 [GameModels3D 舰名修正脚本](https://greasyfork.org/zh-CN/scripts/555597)（Samodeus）提供了最初的问题定位与舰船索引参考。
+- Samodeus 的 [GameModels3D 舰名修正脚本](https://greasyfork.org/zh-CN/scripts/555597) 提供了最初的问题定位与战舰索引参考。
 - [LocalizedKorabli](https://github.com/LocalizedKorabli) 提供 Mir Korabley 各语言舰名数据。
 
 ## 许可
