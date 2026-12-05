@@ -15,10 +15,13 @@
     "test:watch": "vitest",
     "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "node --check dist/g3d-wows-zh.user.js"
+    "check": "node --check dist/g3d-wows-zh.user.js",
+    "package:extension": "node scripts/package-extension.mjs",
+    "publish:cws": "node scripts/publish-cws.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "archiver": "^8.0.0",
     "esbuild": "^0.28.2",
     "jsdom": "^28.0.0",
     "opencc-js": "^1.0.5",
@@ -30,9 +33,5 @@
   "engines": {
     "node": ">=20"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  }
+  "packageManager": "pnpm@11.28.5"
 }
