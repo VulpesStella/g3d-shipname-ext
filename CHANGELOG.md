@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Ship-name localisation for the CN-server (wows_china) branch, which shares
+  the World of Warships ship indexes and harmonised names.
+- Documentation for running the plugin from mainland China without stores or
+  third-party CDNs.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

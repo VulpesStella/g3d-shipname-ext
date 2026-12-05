@@ -4,6 +4,12 @@ This project combines source code with ship-name data extracted from game
 clients. Only short ship names are used; no game assets, descriptions,
 localization files or other copyrighted text are redistributed.
 
+The Mir Korabley ship-name data is taken from the LocalizedKorabli
+localisation projects with the permission of the LocalizedKorabli project
+author, who also maintains this plugin. The per-source license notes below
+document the upstream repositories; no separate permission is required for
+this project's use of the data.
+
 ## Code
 
 MIT, see LICENSE. Copyright (c) 2026 g3d-wows-zh contributors.
@@ -20,9 +26,10 @@ MIT, see LICENSE. Copyright (c) 2026 g3d-wows-zh contributors.
   the same client contains the CN-server harmonised names and is deliberately
   not used.
 - Content: ship names keyed by the game-internal ship index. Ship names are
-  factual identifiers of in-game vehicles. World of Warships and its
-  localization are © Wargaming.net. This project is an unofficial fan tool and
-  is not affiliated with Wargaming.
+  factual identifiers of in-game vehicles. The CN-server (wows_china) branch
+  on gamemodels3d uses the same ship indexes, so it is fixed with the same
+  data. World of Warships and its localization are © Wargaming.net. This
+  project is an unofficial fan tool and is not affiliated with Wargaming.
 
 ### Mir Korabley branch
 
@@ -44,13 +51,11 @@ team, "澪刻"):
 
 The data extracted from these projects is limited to the short in-game ship
 names (the game's own vehicle identifiers in each language). Mir Korabley and
-its localization are © Lesta Studio. For the projects licensed under
-CC BY-NC-SA 4.0, the extracted name data in this repository is used and
-redistributed under the same license (non-commercial, attribution required,
-share-alike). For the projects without an explicit license or with all rights
-reserved, only the minimal factual ship-name strings are included; if a
-rightsholder objects, the corresponding file can be removed from this
-repository.
+its localization are © Lesta Studio. For the projects licensed under CC BY-NC-SA 4.0, the extracted name data is
+used and redistributed under the same license (non-commercial, attribution
+required, share-alike), consistent with the project author's permission. For
+the repositories without license files or marked all rights reserved, the data
+is used with the LocalizedKorabli author's authorization for this plugin.
 
 ### gamemodels3d catalogue
 
