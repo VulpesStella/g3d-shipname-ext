@@ -15,9 +15,15 @@ pnpm build        # 输出 dist/g3d-wows-zh.user.js 与 dist/extension/
 pnpm typecheck    # TypeScript 类型检查
 pnpm test         # 单元测试（jsdom）
 pnpm e2e          # 对线上页面做端到端检查（需要网络）
+
+# 发布（需要 Chrome Web Store 凭据，见 docs/RELEASE.md）
+pnpm package:extension  # 生成 Chrome Web Store 上传用的 zip
+pnpm publish:cws        # 上传并发布到 Chrome Web Store
 ```
 
 `pnpm build` 与 `pnpm test` 会自动执行 `build-data`。
+
+自动发布流程（GitHub Actions、Chrome Web Store、Greasy Fork 同步）见 [docs/RELEASE.md](docs/RELEASE.md)。
 
 README 提供简体中文、英语、德语、西班牙语、日语版本（`README.md`、`README.en.md`、`README.de.md`、`README.es.md`、`README.ja.md`）；改动用户可见内容时请同步更新这些文件。
 
@@ -46,7 +52,7 @@ data/wows/      World of Warships 官方简体中文舰名
 data/lesta/     Mir Korabley 各语言舰名
 scripts/        数据抓取、合并与构建脚本
 tests/          单元测试
-docs/           文档截图
+docs/           文档与发布说明（截图、RELEASE.md）
 ```
 
 ## 许可
