@@ -69,16 +69,17 @@ describe('generated name bundle', () => {
   it('covers the current gamemodels3d catalogue', () => {
     const catalogue = loadCatalogue();
     if (!catalogue?.branches) return;
-    for (const [branch, languages] of [
-      ['worldofwarships', WOWS_LANGUAGES],
-      ['mirkorabley', LESTA_LANGUAGES],
+    for (const [branch, dataBranch, languages] of [
+      ['worldofwarships', 'worldofwarships', WOWS_LANGUAGES],
+      ['wows_china', 'worldofwarships', WOWS_LANGUAGES],
+      ['mirkorabley', 'mirkorabley', LESTA_LANGUAGES],
     ] as const) {
       const ids = Object.keys(catalogue.branches[branch] ?? {}).filter(
-        (id) => branch !== 'worldofwarships' || /^pj|^pz/.test(id),
+        (id) => branch === 'mirkorabley' || /^pj|^pz/.test(id),
       );
       if (ids.length === 0) continue;
       for (const language of languages) {
-        const map = NAMES[branch]?.[language] ?? {};
+        const map = NAMES[dataBranch]?.[language] ?? {};
         const missing = ids.filter((id) => !(id in map));
         expect(
           missing.length,

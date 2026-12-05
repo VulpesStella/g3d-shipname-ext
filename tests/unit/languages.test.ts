@@ -4,6 +4,7 @@ import {
   mapSiteLanguage,
   resolveTargetLanguage,
 } from '../../src/core/languages';
+import { NameResolver } from '../../src/core/names';
 import type { NamesBundle } from '../../src/core/types';
 import { TEST_NAMES } from '../helpers/test-names';
 
@@ -55,6 +56,19 @@ describe('resolveTargetLanguage', () => {
     const partial: NamesBundle = { mirkorabley: { en: { pjsb018: 'Yamato' } } };
     expect(resolveTargetLanguage('mirkorabley', 'ja', partial)).toBe('en');
     expect(resolveTargetLanguage('mirkorabley', 'zh-cn', partial)).toBe('en');
+  });
+});
+
+describe('CN-server branch data alias', () => {
+  it('uses the World of Warships data and language rules for wows_china', () => {
+    const resolver = new NameResolver(TEST_NAMES, 'zh-cn');
+    expect(resolver.languageFor('wows_china')).toBe('zh-CN');
+    expect(resolver.lookup({ branch: 'wows_china', id: 'pjsb018', isTest: false })).toBe('大和');
+    expect(resolver.lookup({ branch: 'wows_china', id: 'pzsd104', isTest: false })).toBe('沈阳');
+
+    const englishResolver = new NameResolver(TEST_NAMES, 'en');
+    expect(englishResolver.languageFor('wows_china')).toBeNull();
+    expect(englishResolver.lookup({ branch: 'wows_china', id: 'pjsb018', isTest: false })).toBeNull();
   });
 });
 

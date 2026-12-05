@@ -74,9 +74,17 @@ describe('parseVehicleUrl', () => {
     expect(parseVehicleUrl('https://www.gamemodels3d.com/games/worldofwarships/vehicle/pjsb018')).not.toBeNull();
   });
 
+  it('supports the CN-server branch', () => {
+    expect(parseVehicleUrl('/games/wows_china/vehicle/pjsb018', vehiclePage)).toEqual({
+      branch: 'wows_china',
+      id: 'pjsb018',
+      isTest: false,
+    });
+  });
+
   it('ignores unsupported games, hosts and protocols', () => {
     expect(parseVehicleUrl('https://gamemodels3d.com/games/warthunder/vehicle/x')).toBeNull();
-    expect(parseVehicleUrl('https://gamemodels3d.com/games/wows_china/vehicle/pjsb018')).toBeNull();
+    expect(parseVehicleUrl('https://gamemodels3d.com/games/wowp/vehicle/pjsb018')).toBeNull();
     expect(parseVehicleUrl('https://example.com/games/worldofwarships/vehicle/pjsb018')).toBeNull();
     expect(parseVehicleUrl('javascript:void(0)')).toBeNull();
     expect(parseVehicleUrl('#')).toBeNull();
@@ -89,7 +97,7 @@ describe('currentBranch / currentVehicle', () => {
     expect(currentBranch('/zh-cn/games/worldofwarships/nation/japan')).toBe('worldofwarships');
     expect(currentBranch('/games/mirkorabley')).toBe('mirkorabley');
     expect(currentBranch('/en/games/mirkorabley/test/class/destroyer')).toBe('mirkorabley');
-    expect(currentBranch('/en/games/wows_china/nation/japan')).toBeNull();
+    expect(currentBranch('/en/games/wows_china/nation/japan')).toBe('wows_china');
     expect(currentBranch('/search/')).toBeNull();
 
     expect(currentVehicle('/games/mirkorabley/vehicle/pjsb910')).toEqual({

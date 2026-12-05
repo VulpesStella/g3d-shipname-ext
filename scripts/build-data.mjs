@@ -229,13 +229,18 @@ if (wowsCatalogue) {
 // ---------------------------------------------------------------------------
 // Coverage report.
 // ---------------------------------------------------------------------------
+const COVERAGE = [
+  { branch: 'worldofwarships', dataBranch: 'worldofwarships', onlyFixedPrefixes: true },
+  { branch: 'mirkorabley', dataBranch: 'mirkorabley', onlyFixedPrefixes: false },
+  { branch: 'wows_china', dataBranch: 'worldofwarships', onlyFixedPrefixes: true },
+];
 if (catalogue?.branches) {
-  for (const branch of ['worldofwarships', 'mirkorabley']) {
+  for (const { branch, dataBranch, onlyFixedPrefixes } of COVERAGE) {
     const catalogueIds = Object.keys(catalogue.branches[branch] ?? {}).filter(
-      (id) => branch !== 'worldofwarships' || WOWS_FIXED_PREFIX.test(id),
+      (id) => !onlyFixedPrefixes || WOWS_FIXED_PREFIX.test(id),
     );
     if (catalogueIds.length === 0) continue;
-    for (const [language, map] of Object.entries(names[branch] ?? {})) {
+    for (const [language, map] of Object.entries(names[dataBranch] ?? {})) {
       const missing = catalogueIds.filter((id) => !(id in map));
       console.log(
         `  coverage ${branch}/${language}: ${catalogueIds.length - missing.length}/${catalogueIds.length}` +

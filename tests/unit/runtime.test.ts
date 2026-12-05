@@ -25,6 +25,7 @@ describe('runtime entry point', () => {
     expect(window.__G3D_L10N__?.started).toBe(true);
     expect(window.__G3D_L10N__?.version).toBe('test');
     expect(window.__G3D_L10N__?.languages.worldofwarships).toBe('zh-CN');
+    expect(window.__G3D_L10N__?.languages.wows_china).toBe('zh-CN');
 
     const later = document.createElement('a');
     later.id = 'later';

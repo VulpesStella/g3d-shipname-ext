@@ -1,4 +1,4 @@
-import type { NamesBundle, SupportedBranch, TargetLanguage } from './types';
+import type { DataBranch, NamesBundle, TargetLanguage } from './types';
 import { siteLanguageFromPath } from './url';
 
 /** Maps a site language tag (`zh-cn`, `es-ar`, ...) to a language we can render names in. */
@@ -23,14 +23,15 @@ export function detectSiteLanguage(): string {
 /**
  * Picks the language in which ship names should be rendered for a branch.
  *
- * The World of Warships branch is only fixed for Chinese readers: the site uses
- * CN-server ship names for the Chinese locales, while other locales already show
- * the correct WG names. The Mir Korabley branch is fixed in every language the
+ * The World of Warships branch (and the CN-server branch, which shares its
+ * ship indexes) is only fixed for Chinese readers: the site uses CN-server
+ * ship names for the Chinese locales, while other locales already show the
+ * correct WG names. The Mir Korabley branch is fixed in every language the
  * LocalizedKorabli projects provide; other site languages fall back to English
  * because that is what the site itself shows there.
  */
 export function resolveTargetLanguage(
-  branch: SupportedBranch,
+  branch: DataBranch,
   siteLanguage: string,
   names: NamesBundle,
 ): TargetLanguage | null {

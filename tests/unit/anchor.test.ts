@@ -44,10 +44,18 @@ describe('listing links', () => {
     expect(anchor.textContent).toBe('YamatoX');
   });
 
+  it('fixes the CN-server branch too', () => {
+    document.body.innerHTML = `
+      <a href='/games/wows_china/vehicle/pjsb018' title='鲸'>鲸<span>X</span></a>`;
+    expect(localizeAnchors(document, resolver('zh-cn'))).toBe(1);
+    expect(document.querySelector('a')?.textContent).toBe('大和X');
+    expect(document.querySelector('a')?.getAttribute('title')).toBe('大和');
+  });
+
   it('skips unknown ship indexes and unsupported branches', () => {
     document.body.innerHTML = `
       <a href='/games/worldofwarships/vehicle/pxxx999' title='Unknown'>Unknown<span>I</span></a>
-      <a href='/games/wows_china/vehicle/pjsb018' title='鲸'>鲸<span>X</span></a>`;
+      <a href='/games/warthunder/vehicle/pjsb018' title='鲸'>鲸<span>X</span></a>`;
     expect(localizeAnchors(document, resolver('zh-cn'))).toBe(0);
     expect(document.body.textContent).toContain('Unknown');
     expect(document.body.textContent).toContain('鲸');

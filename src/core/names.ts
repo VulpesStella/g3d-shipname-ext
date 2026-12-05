@@ -1,4 +1,5 @@
-import type { NamesBundle, SupportedBranch, TargetLanguage, VehicleRef } from './types';
+import type { DataBranch, NamesBundle, SupportedBranch, TargetLanguage, VehicleRef } from './types';
+import { dataBranchOf } from './types';
 import { resolveTargetLanguage } from './languages';
 import { detectSiteLanguage } from './languages';
 
@@ -16,9 +17,10 @@ export class NameResolver {
 
   /** Language used for a branch on this page, or null when the branch should not be touched. */
   languageFor(branch: SupportedBranch): TargetLanguage | null {
-    const key = `${branch}|${this.siteLanguage}`;
+    const dataBranch: DataBranch = dataBranchOf(branch);
+    const key = `${dataBranch}|${this.siteLanguage}`;
     if (!this.cache.has(key)) {
-      this.cache.set(key, resolveTargetLanguage(branch, this.siteLanguage, this.names));
+      this.cache.set(key, resolveTargetLanguage(dataBranch, this.siteLanguage, this.names));
     }
     return this.cache.get(key) ?? null;
   }
@@ -27,7 +29,7 @@ export class NameResolver {
   lookup(ref: VehicleRef): string | null {
     const language = this.languageFor(ref.branch);
     if (!language) return null;
-    const map = this.names[ref.branch]?.[language];
+    const map = this.names[dataBranchOf(ref.branch)]?.[language];
     if (!map) return null;
     return map[ref.id] ?? null;
   }

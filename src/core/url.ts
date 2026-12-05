@@ -3,7 +3,12 @@ import type { SupportedBranch, VehicleRef } from './types';
 /** Site language prefixes such as `en`, `ru`, `zh-cn`, `zh-tw`, `es-ar`, `pt-br`. */
 const SITE_LANGUAGE_PREFIX_RE = /^\/([a-z]{2}(?:-[a-z]{2})?)(?:\/|$)/;
 
-const SUPPORTED_BRANCHES: ReadonlySet<string> = new Set<SupportedBranch>(['worldofwarships', 'mirkorabley']);
+const BRANCH_PATTERN = 'worldofwarships|mirkorabley|wows_china';
+const SUPPORTED_BRANCHES: ReadonlySet<string> = new Set<SupportedBranch>([
+  'worldofwarships',
+  'mirkorabley',
+  'wows_china',
+]);
 
 /**
  * Parses the language prefix that gamemodels3d puts in front of every localised URL.
@@ -44,8 +49,9 @@ function isGamemodelsHost(hostname: string): boolean {
   return hostname === 'gamemodels3d.com' || hostname === 'www.gamemodels3d.com';
 }
 
-const VEHICLE_PATH_RE =
-  /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/games\/(worldofwarships|mirkorabley)(\/test)?\/vehicle\/([A-Za-z0-9_]+)\/?$/;
+const VEHICLE_PATH_RE = new RegExp(
+  `^(?:\\/[a-z]{2}(?:-[a-z]{2})?)?\\/games\\/(${BRANCH_PATTERN})(\\/test)?\\/vehicle\\/([A-Za-z0-9_]+)\\/?$`,
+);
 
 export function parseVehiclePath(pathname: string): VehicleRef | null {
   const match = pathname.match(VEHICLE_PATH_RE);
@@ -58,7 +64,9 @@ export function parseVehiclePath(pathname: string): VehicleRef | null {
 /** Returns the branch of the current page if the page belongs to a supported game branch. */
 export function currentBranch(pathname: string): SupportedBranch | null {
   const match = pathname.match(
-    /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/games\/(worldofwarships|mirkorabley)(?:\/test)?(?:\/|$)/,
+    new RegExp(
+      `^(?:\\/[a-z]{2}(?:-[a-z]{2})?)?\\/games\\/(${BRANCH_PATTERN})(?:\\/test)?(?:\\/|$)`,
+    ),
   );
   if (!match) return null;
   const branch = match[1] as SupportedBranch;
@@ -68,9 +76,4 @@ export function currentBranch(pathname: string): SupportedBranch | null {
 /** Returns the vehicle referenced by the current document URL, if there is one. */
 export function currentVehicle(pathname: string): VehicleRef | null {
   return parseVehiclePath(pathname);
-}
-
-/** Human readable branch name that also works as a data key (`worldofwarships`). */
-export function branchDataKey(branch: SupportedBranch): SupportedBranch {
-  return branch;
 }

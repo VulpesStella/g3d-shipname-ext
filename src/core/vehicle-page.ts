@@ -1,5 +1,6 @@
 import type { NameResolver } from './names';
-import type { VehicleRef } from './types';
+import { dataBranchOf } from './types';
+import type { SupportedBranch, VehicleRef } from './types';
 
 const CJK_RE = /[\u3400-\u9fff\u3040-\u30ff]/;
 
@@ -157,7 +158,7 @@ function patchMessages(state: { messages: Record<string, unknown> | null; curren
 }
 
 function patchDom(state: {
-  branch?: 'worldofwarships' | 'mirkorabley';
+  branch?: SupportedBranch;
   name: string;
   currentName: string;
   vehicle: Record<string, unknown> | null;
@@ -173,7 +174,7 @@ function patchDom(state: {
   patchMetaDescription(name, currentName);
   patchMenuEntry(name, currentName);
   patchLeafLabels(name, currentName);
-  if (state.branch === 'mirkorabley') patchHullModuleLabels(name);
+  if (state.branch && dataBranchOf(state.branch) === 'mirkorabley') patchHullModuleLabels(name);
   if (currentName && CJK_RE.test(currentName)) {
     patchDescriptions(currentName, name);
   }
@@ -265,7 +266,7 @@ function replaceAll(value: string, search: string, replacement: string): string 
 export function patchVehicleDomForTests(
   name: string,
   currentName: string,
-  branch: 'worldofwarships' | 'mirkorabley' = 'worldofwarships',
+  branch: SupportedBranch = 'worldofwarships',
 ): void {
   patchDom({ branch, name, currentName, vehicle: null });
 }

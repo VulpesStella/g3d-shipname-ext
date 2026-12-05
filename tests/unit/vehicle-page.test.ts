@@ -115,6 +115,28 @@ describe('vehicle detail pages', () => {
     expect(vehicle.description).toContain('Tōgasa Golden');
   });
 
+  it('does not apply the Mir Korabley hull-label rule to the CN-server branch', () => {
+    document.documentElement.lang = 'zh-cn';
+    document.title = '鲸 : 战舰世界 : 日本 : 战列舰';
+    document.body.innerHTML = `
+      <div class='page-content'>
+        <h1 class='pagetitle'>鲸</h1>
+        <div id='modificator_page_modules'>
+          <div class='button unit-item' id='module::_Hull::PJUH911_YAMATO'><p>Yamato</p></div>
+        </div>
+      </div>`;
+
+    const page = startVehiclePage(
+      { branch: 'wows_china', id: 'pjsb018', isTest: false },
+      resolver('zh-cn'),
+    )!;
+    (window as unknown as Record<string, unknown>)['_vehicle'] = { name: '鲸' };
+    page.onDomReady();
+
+    expect(document.querySelector('#modificator_page_modules p')?.textContent).toBe('Yamato');
+    expect(document.querySelector('h1.pagetitle')?.textContent).toBe('大和');
+  });
+
   it('patches Mir Korabley hull module labels that come from the game data', () => {
     document.documentElement.lang = 'zh-cn';
     document.title = '鳝 (金) : 战舰世界 : 日本 : 战列舰';

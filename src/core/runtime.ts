@@ -57,6 +57,7 @@ export function start(options: StartOptions): void {
         languages: {
           worldofwarships: resolver.languageFor('worldofwarships'),
           mirkorabley: resolver.languageFor('mirkorabley'),
+          wows_china: resolver.languageFor('wows_china'),
         },
         vehicleId: vehicleRef?.id ?? null,
         localizedAnchors,

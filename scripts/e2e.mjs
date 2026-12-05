@@ -90,6 +90,19 @@ async function runUserscriptChecks() {
     assert.ok(state.hullLabels.includes('大和'), `hull label not patched: ${JSON.stringify(state.hullLabels)}`);
   });
 
+  // -- CN-server branch: same fix as World of Warships -------------------------
+  await check('wows-china-zhcn-japan-list', 'https://gamemodels3d.com/zh-cn/games/wows_china/nation/japan', async (page) => {
+    const yamato = await linkText(page, "a[href$='/vehicle/pjsb018']");
+    assert.ok(yamato?.startsWith('大和'), `CN-branch Yamato link shows ${JSON.stringify(yamato)}`);
+    const asashio = await linkText(page, "a[href$='/vehicle/pjsd598']");
+    assert.ok(asashio?.startsWith('朝潮B'), `CN-branch Asashio B link shows ${JSON.stringify(asashio)}`);
+  });
+
+  await check('wows-china-zhcn-yamato-detail', 'https://gamemodels3d.com/zh-cn/games/wows_china/vehicle/pjsb018', async (page) => {
+    assert.equal((await page.locator('h1.pagetitle').textContent())?.trim(), '大和');
+    assert.ok((await page.title()).startsWith('大和'), `document.title is ${await page.title()}`);
+  });
+
   // -- World of Warships, other locales: no-op ---------------------------------
   await check('wows-zhtw-noop', 'https://gamemodels3d.com/zh-tw/games/worldofwarships/nation/japan', async (page) => {
     const yamato = await linkText(page, "a[href$='/vehicle/pjsb018']");
@@ -169,6 +182,36 @@ async function runUserscriptChecks() {
     // On the English site the World of Warships branch is left as-is.
     assert.ok(yamato?.includes('Yamato'), `search result shows ${JSON.stringify(yamato)}`);
   });
+
+  // -- Mainland-China-like environment: no third-party network needed ---------
+  {
+    const offlineContext = await browser.newContext({ userAgent: USER_AGENT, viewport: { width: 1280, height: 900 } });
+    await offlineContext.route('**/*', (route) => {
+      const hostname = new URL(route.request().url()).hostname;
+      if (hostname === 'gamemodels3d.com' || hostname === 'www.gamemodels3d.com') return route.continue();
+      return route.abort();
+    });
+    let offlineFailures = 0;
+    for (const [name, url, selector, expected] of [
+      ['offline-wows-list', 'https://gamemodels3d.com/zh-cn/games/worldofwarships/nation/japan', "a[href$='/vehicle/pjsb018']", '大和'],
+      ['offline-mk-detail', 'https://gamemodels3d.com/zh-cn/games/mirkorabley/vehicle/pjsb910', 'h1.pagetitle', 'HND雷兽'],
+    ]) {
+      const page = await offlineContext.newPage();
+      await page.addInitScript({ content: bundle });
+      await page.goto(url, { waitUntil: 'load', timeout: 90000 });
+      await page.waitForTimeout(1200);
+      const text = (await page.locator(selector).first().textContent())?.trim();
+      if (!text?.startsWith(expected)) {
+        offlineFailures += 1;
+        console.error(`FAIL ${name}: expected ${expected}, got ${JSON.stringify(text)}`);
+      } else {
+        console.log(`PASS ${name} (third-party requests blocked)`);
+      }
+      await page.close();
+    }
+    await offlineContext.close();
+    if (offlineFailures > 0) failures += offlineFailures;
+  }
 
   await browser.close();
 
