@@ -10,9 +10,10 @@ author, who also maintains this plugin. The per-source license notes below
 document the upstream repositories; no separate permission is required for
 this project's use of the data.
 
-## Code
+## Project
 
-MIT, see LICENSE. Copyright (c) 2026 g3d-wows-zh contributors.
+This project is licensed under CC BY-NC-SA 4.0, see LICENSE.
+Copyright (c) 2026 g3d-wows-zh contributors.
 
 ## Ship-name data
 
@@ -55,7 +56,9 @@ its localization are © Lesta Studio. For the projects licensed under CC BY-NC-S
 used and redistributed under the same license (non-commercial, attribution
 required, share-alike), consistent with the project author's permission. For
 the repositories without license files or marked all rights reserved, the data
-is used with the LocalizedKorabli author's authorization for this plugin.
+is used with the LocalizedKorabli author's authorization for this plugin. The
+whole project, including both code and name data, is distributed under
+CC BY-NC-SA 4.0.
 
 ### gamemodels3d catalogue
 
