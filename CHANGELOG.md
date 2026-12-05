@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- Ship-name localisation for the World of Warships and Mir Korabley branches of gamemodels3d.com.
+- Userscript and Chrome MV3 extension builds sharing the same localisation core.
+- Mir Korabley names in Simplified Chinese, Traditional Chinese, English, German, Spanish and Japanese from the LocalizedKorabli projects, selected by the site language.
+- Proper Simplified Chinese names for Japanese and Pan-Asian ships on the World of Warships branch, extracted from the official WGC `zh_sg` locale.
+- Data fetch scripts for the gamemodels3d catalogue, the WGC locale package (`gc-download`) and the LocalizedKorabli repositories.
+- Unit tests with jsdom fixtures and live end-to-end checks with Playwright.
+
+### Fixed
+
+- Mir Korabley pages displaying World of Warships names for ship indexes that map to a different Lesta ship (for example `pjsb910` showing `鳝 (金)` / `Tōgasa G` instead of `HND雷兽` / `HND Raijū`).
+- CN-server harmonised ship names such as `鲸`, `芒` and `沈安` shown on the World of Warships branch.
+- Missing translations for Mir Korabley ships that the site leaves untranslated.
+- Ship names in vehicle page menus, hull module labels, browser titles, meta descriptions and encyclopedia descriptions now stay localised after the 3D viewer re-renders.
+

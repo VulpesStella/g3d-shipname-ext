@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+/.development/
+test-results/
+playwright-report/
+# Generated at build time by scripts/build-data.mjs; not committed.
+src/generated/
+*.log
+.DS_Store

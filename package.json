@@ -1,0 +1,38 @@
+{
+  "name": "g3d-wows-zh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ship name localisation for gamemodels3d.com World of Warships / Mir Korabley pages",
+  "type": "module",
+  "scripts": {
+    "fetch-catalog": "node scripts/fetch-catalog.mjs",
+    "fetch-lesta": "node scripts/fetch-lesta-l10n.mjs",
+    "fetch-wows": "node scripts/fetch-wows-locale.mjs",
+    "build-data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs && node scripts/build.mjs",
+    "update": "node scripts/fetch-catalog.mjs && node scripts/fetch-lesta-l10n.mjs && node scripts/fetch-wows-locale.mjs && node scripts/build-data.mjs && node scripts/build.mjs",
+    "test": "node scripts/build-data.mjs && vitest run",
+    "test:watch": "vitest",
+    "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "node --check dist/g3d-wows-zh.user.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^28.0.0",
+    "opencc-js": "^1.0.5",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
