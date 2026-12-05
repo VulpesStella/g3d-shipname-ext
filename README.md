@@ -1,5 +1,7 @@
 # GameModels3D 舰名本地化
 
+**简体中文** | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [日本語](README.ja.md)
+
 为 [gamemodels3d.com](https://gamemodels3d.com/) 上的 World of Warships 与 Mir Korabley 分支提供游戏客户端官方舰名，修正站点错误或缺失的舰名。
 
 | 修复前 | 修复后 |
