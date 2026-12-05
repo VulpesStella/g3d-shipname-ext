@@ -19,7 +19,7 @@ pnpm e2e          # 对线上页面做端到端检查（需要网络）
 
 `pnpm build` 与 `pnpm test` 会自动执行 `build-data`。
 
-README 提供简体中文、繁体中文、英语、德语、西班牙语、日语版本（`README.md`、`README.zh-TW.md`、`README.en.md`、`README.de.md`、`README.es.md`、`README.ja.md`）；改动用户可见内容时请同步更新这些文件。
+README 提供简体中文、英语、德语、西班牙语、日语版本（`README.md`、`README.en.md`、`README.de.md`、`README.es.md`、`README.ja.md`）；改动用户可见内容时请同步更新这些文件。
 
 ## 数据快照
 

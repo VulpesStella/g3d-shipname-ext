@@ -1,6 +1,6 @@
 # GameModels3D 舰名本地化
 
-**简体中文** | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [日本語](README.ja.md)
+[English](README.en.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [日本語](README.ja.md)
 
 为 [gamemodels3d.com](https://gamemodels3d.com/) 上的 World of Warships 与 Mir Korabley 分支提供游戏客户端官方舰名，修正站点错误或缺失的舰名。
 
@@ -28,19 +28,21 @@
 2. 点击“加载已解压的扩展程序”，选择 `dist/extension/`。
 3. 需要 Chrome 111 或更新版本。
 
-所有舰名已内置于脚本/扩展，运行时不访问任何第三方服务；只要 gamemodels3d.com 能正常访问即可。中国大陆用户可以直接用本地文件离线安装，无需 Chrome Web Store 或 Greasy Fork。
-
 ## 支持范围
 
 - 分支：`/games/worldofwarships/`、`/games/mirkorabley/`（均含 `/test` 子分支）与 `/games/wows_china/`
 - 舰名语言跟随站点界面语言：World of Warships 与国服分支只修简体中文界面下的日本、泛亚舰名；Mir Korabley 在简体中文、繁体中文、英语、德语、西班牙语、日语界面下使用对应语言，其它界面语言回退英语
-- 不处理其它游戏
 
-## 已知限制
+## 说明
 
 - 只修正舰名；站点因索引映射错误显示的其他数据（描述、模型等）不会修改。
 - 未收录在数据快照中的新舰船保持站点原名。
 - 与 gamemodels3d.com、Wargaming、Lesta Studio、LocalizedKorabli 均无隶属关系。
+
+## 致谢
+
+- 前人的 [GameModels3D 舰名修正脚本](https://greasyfork.org/zh-CN/scripts/555597)（Samodeus）提供了最初的问题定位与舰船索引参考。
+- [LocalizedKorabli](https://github.com/LocalizedKorabli) 提供 Mir Korabley 各语言舰名数据。
 
 ## 许可
 

@@ -13,8 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the World of Warships ship indexes and harmonised names.
 - Documentation for running the plugin from mainland China without stores or
   third-party CDNs.
-- README translations for Traditional Chinese, English, German, Spanish and
-  Japanese.
+- README translations for English, German, Spanish and Japanese.
+- README credits the earlier GameModels3D ship-name correction userscript.
 
 ### Changed
 

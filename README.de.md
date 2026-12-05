@@ -1,8 +1,8 @@
 # GameModels3D Schiffsmamen-Lokalisierung
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | **Deutsch** | [Español](README.es.md) | [日本語](README.ja.md)
+[简体中文](README.md) | [English](README.en.md) | **Deutsch** | [Español](README.es.md) | [日本語](README.ja.md)
 
-Stellt die offiziellen Schiffsmamen aus dem Spielclient für die Zweige World of Warships und Mir Korabley auf [gamemodels3d.com](https://gamemodels3d.com/) bereit und korrigiert falsche oder fehlende Namen der Seite.
+Stellt die offiziellen Schiffsmamen aus dem Spielclient für den Mir-Korabley-Zweig auf [gamemodels3d.com](https://gamemodels3d.com/) bereit und korrigiert Namen, die die Seite falsch anzeigt oder nicht übersetzt.
 
 | Vorher | Nachher |
 | --- | --- |
@@ -10,9 +10,8 @@ Stellt die offiziellen Schiffsmamen aus dem Spielclient für die Zweige World of
 
 ## Funktionen
 
-- World of Warships und der CN-Server-Zweig: ersetzt in der vereinfacht-chinesischen Oberfläche die CN-Server-Harmonisierungen japanischer und panasiatischer Schiffe (`鲸` → `大和`, `沈安` → `沈阳`).
-- Mir Korabley: korrigiert Namen, die für Lesta-Schiffsindizes fälschlich aus World of Warships übernommen wurden (`Tōgasa G` → `HND Raijū`), und ergänzt Namen, die die Seite nicht übersetzt.
-- Mir Korabley auf Vereinfachtem Chinesisch, Traditionellem Chinesisch, Englisch, Deutsch, Spanisch und Japanisch, abhängig von der Sprache der Seite.
+- Korrigiert Namen, die für Lesta-Schiffsindizes fälschlich aus World of Warships übernommen wurden (`Tōgasa G` → `HND Raijū`), und ergänzt Namen, die die Seite nicht übersetzt.
+- Namen auf Vereinfachtem Chinesisch, Traditionellem Chinesisch, Englisch, Deutsch, Spanisch und Japanisch, abhängig von der Sprache der Seite.
 - Gilt für Schiffslisten, Fahrzeugdetails, Changelog und Seitensuche; die Namen bleiben auch nach dem erneuten Rendern des 3D-Viewers korrekt.
 
 ## Installation
@@ -28,19 +27,21 @@ Stellt die offiziellen Schiffsmamen aus dem Spielclient für die Zweige World of
 2. Auf „Entpackte Erweiterung laden“ klicken und `dist/extension/` auswählen.
 3. Erfordert Chrome 111 oder neuer.
 
-Alle Schiffsmamen sind im Skript enthalten; das Plugin sendet zur Laufzeit keine Anfragen an Dritte und benötigt nur eine erreichbare Seite gamemodels3d.com. In Festlandchina lässt es sich offline aus einer lokalen Datei installieren, ohne Chrome Web Store oder Greasy Fork.
+## Unterstützter Bereich
 
-## Unterstützte Bereiche
+- Zweig: `/games/mirkorabley/` (einschließlich `/test`-Unterzweig)
+- Die Namenssprache folgt der Oberflächensprache der Seite; bei anderen Oberflächensprachen wird Englisch verwendet
 
-- Zweige: `/games/worldofwarships/`, `/games/mirkorabley/` (jeweils einschließlich `/test`-Unterzweig) sowie `/games/wows_china/`
-- Die Namenssprache folgt der Oberflächensprache der Seite: World of Warships und der CN-Server-Zweig korrigieren nur in der vereinfacht-chinesischen Oberfläche die japanischen und panasiatischen Namen; Mir Korabley verwendet die passende Sprache für Vereinfachtes Chinesisch, Traditionelles Chinesisch, Englisch, Deutsch, Spanisch und Japanisch und fällt bei anderen Oberflächensprachen auf Englisch zurück
-- Andere Spiele werden nicht verändert
-
-## Bekannte Einschränkungen
+## Hinweise
 
 - Es werden nur Schiffsmamen korrigiert; andere Daten, die aufgrund eines falschen Schiffsindex angezeigt werden (Beschreibungen, Modelle usw.), bleiben unverändert.
 - Schiffe, die im mitgelieferten Datenstand fehlen, behalten den von der Seite angezeigten Namen.
 - Keine Verbindung zu gamemodels3d.com, Wargaming, Lesta Studio oder LocalizedKorabli.
+
+## Danksagung
+
+- Das frühere [GameModels3D-Userscript zur Schiffsmamenkorrektur](https://greasyfork.org/zh-CN/scripts/555597) von Samodeus hat das Problem aufgezeigt und die erste Referenz für die Schiffsindizes geliefert.
+- [LocalizedKorabli](https://github.com/LocalizedKorabli) stellt die Schiffsmamendaten für Mir Korabley bereit.
 
 ## Lizenz
 
