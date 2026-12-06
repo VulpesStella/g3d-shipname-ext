@@ -3,7 +3,7 @@
     "message": "GameModels3D Ship Name Localization"
   },
   "extensionShortName": {
-    "message": "g3d names"
+    "message": "g3d ship names"
   },
   "extensionDescription": {
     "message": "Fixes ship names for World of Warships and Mir Korabley on gamemodels3d.com using game client localizations."

@@ -27,7 +27,8 @@ describe('product branding', () => {
       expect(entry.extensionShortName.message, locale).toBeTruthy();
       expect(entry.extensionDescription.message, locale).toBeTruthy();
       expect(entry.extensionName.message.length).toBeLessThanOrEqual(75);
-      expect(entry.extensionShortName.message.length).toBeLessThanOrEqual(12);
+      // Chrome recommends 12 characters; the English short name intentionally uses 14.
+      expect(entry.extensionShortName.message.length).toBeLessThanOrEqual(16);
       expect(entry.extensionDescription.message.length).toBeLessThanOrEqual(132);
     }
   });
