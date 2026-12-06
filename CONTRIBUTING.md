@@ -15,6 +15,7 @@ pnpm build        # 输出 dist/g3d-shipname.user.js 与 dist/extension/
 pnpm typecheck    # TypeScript 类型检查
 pnpm test         # 单元测试（jsdom）
 pnpm e2e          # 对线上页面做端到端检查（需要网络）
+pnpm screenshots  # 生成 Chrome Web Store 截图（1280×800，需要网络）
 
 # 发布（需要 Chrome Web Store 凭据，见 docs/RELEASE.md）
 pnpm package:extension  # 生成 Chrome Web Store 上传用的 zip

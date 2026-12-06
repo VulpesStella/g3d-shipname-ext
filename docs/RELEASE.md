@@ -78,6 +78,21 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 
 8. 之后每次推送 `v*` 标签都会自动上传并提交审核。审核由 Google 侧完成，自动化无法跳过首次审核；版本号必须递增。
 
+## 商店截图
+
+`assets/screenshots/` 下是 1280×800 的 Chrome Web Store 截图，按商店语言分别上传：
+
+| 文件 | 语言 | 内容 |
+| --- | --- | --- |
+| `store-zh-CN-mk.png` | 简体中文 | Mir Korabley 日本战列舰 |
+| `store-zh-CN-wows.png` | 简体中文 | World of Warships 日本驱逐舰 |
+| `store-en-mk.png` | English | Mir Korabley Japanese battleships |
+| `store-de-mk.png` | Deutsch | Mir Korabley deutsche Schlachtschiffe |
+| `store-es-mk.png` | Español | Mir Korabley acorazados alemanes |
+| `store-ja-mk.png` | 日本語 | Mir Korabley 日本戦艦 |
+
+重新生成：`pnpm screenshots`（会先构建插件，再打开线上页面截图，需要网络）。
+
 ## Greasy Fork 一次性配置
 
 Greasy Fork 没有上传 API，使用官方的“从 URL 导入并自动同步”：

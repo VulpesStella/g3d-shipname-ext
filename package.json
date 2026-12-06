@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "check": "node --check dist/g3d-shipname.user.js",
     "package:extension": "node scripts/package-extension.mjs",
-    "publish:cws": "node scripts/publish-cws.mjs"
+    "publish:cws": "node scripts/publish-cws.mjs",
+    "screenshots": "node scripts/build.mjs && node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
