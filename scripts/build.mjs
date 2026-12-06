@@ -151,11 +151,7 @@ function validateMessages() {
     const shortName = message(chromeLocale, 'extensionShortName');
     const description = message(chromeLocale, 'extensionDescription');
     if (name.length > 75) throw new Error(`${chromeLocale}: extension name exceeds 75 characters`);
-    // Chrome recommends at most 12 characters for short_name but accepts more;
-    // only warn so the English "g3d ship names" can be used.
-    if (shortName.length > 12) {
-      console.warn(`warning: ${chromeLocale}: short name is ${shortName.length} characters (Chrome recommends 12)`);
-    }
+    if (shortName.length > 12) throw new Error(`${chromeLocale}: short name exceeds 12 characters`);
     if (description.length > 132) {
       throw new Error(`${chromeLocale}: description exceeds 132 characters (${description.length})`);
     }

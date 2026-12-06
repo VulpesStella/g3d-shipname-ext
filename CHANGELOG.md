@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Relicensed the project under CC BY-NC-SA 4.0.
-- English short name is "g3d ship names".
+- English short name is "g3d shipname".
 - Product name and description are localised in English, Simplified Chinese,
   Japanese, German and Spanish, so the multilingual Mir Korabley audience
   no longer sees a Chinese-only name.
