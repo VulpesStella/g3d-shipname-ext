@@ -47,7 +47,7 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 
 ## Chrome Web Store 一次性配置
 
-1. 注册 Chrome Web Store 开发者账号，并给用于发布的 Google 账号开启两步验证（API 发布的前提）。
+1. 注册 Chrome Web Store 开发者账号，并给用于发布的 Google 账号开启两步验证（API 发布的前提）。在开发者后台的 **Account** 页面填写并验证联系邮箱；这个邮箱会显示在扩展详情页的联系信息中，发布前必须验证。
 2. 注册过程中会要求声明 **交易者 / 非交易者**（EU Digital Services Act 要求）：
    - 本插件免费、无广告、无付费功能，也不属于发布者的职业或商业活动，按**非交易者**声明即可；商店会提示欧盟消费者相关消费者权利可能不适用。
    - 如果以公司或商业产品发布，或者插件带收费、广告、商业推广等，应声明为**交易者**；需要提供法定名称、电话（短信验证）和地址，这些信息会公开显示在扩展的商店页面。
@@ -60,13 +60,13 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
    # 上传 dist/g3d-shipname-extension.zip
    ```
 
-   填写商店资料与隐私页面。扩展不收集用户数据，也不加载远程代码。
-4. 在 [Google Cloud Console](https://console.cloud.google.com/) 创建项目并启用 **Chrome Web Store API**。
-5. 创建服务账号（Service Account）。按官方文档 [Use a service account](https://developer.chrome.com/docs/webstore/service-accounts) 把服务账号邮箱添加到 Chrome Web Store 开发者后台的 Account 区域。一个 publisher 只能添加一个服务账号。
+   填写商店资料与隐私页面。扩展不加载远程代码；隐私表单按下一节“商店隐私表单”填写。
+4. 在 [Google Cloud Console](https://console.cloud.google.com/) 创建项目并启用 **Chrome Web Store API**（[直接打开 API 页面](https://console.cloud.google.com/apis/library/chromewebstore.googleapis.com)）。
+5. 创建服务账号（Service Account）：在 Google Cloud Console 打开 [IAM 与管理 → 服务账号](https://console.cloud.google.com/iam-admin/serviceaccounts)（或 [凭据页面](https://console.cloud.google.com/apis/credentials)，点“创建凭据 → 服务账号”）。不需要给服务账号分配角色。然后按官方文档 [Use a service account](https://developer.chrome.com/docs/webstore/service-accounts) 把服务账号邮箱添加到 Chrome Web Store 开发者后台的 Account 区域。一个 publisher 只能添加一个服务账号。
 6. 获取两个 ID：
    - **Publisher ID**：开发者后台 Publisher → Settings；
    - **Item ID**：扩展 ID（32 位），在条目 Package 页面或 `chrome://extensions` 开发者模式中查看。
-7. 下载服务账号 JSON，压缩成一行后加入 GitHub 仓库 Secrets：
+7. 在服务账号的 **密钥（Keys）** 标签页选择“添加密钥 → 创建新密钥 → JSON”，下载 JSON，压缩成一行后加入 GitHub 仓库 Secrets：
 
    | 名称 | 内容 |
    | --- | --- |
@@ -77,6 +77,8 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
    可选：在仓库 Variables 设置 `CWS_PUBLISH_TYPE` 为 `STAGED_PUBLISH`，审核通过后先在后台暂存、再手动发布；默认 `DEFAULT_PUBLISH` 审核通过后直接上线。
 
 8. 之后每次推送 `v*` 标签都会自动上传并提交审核。审核由 Google 侧完成，自动化无法跳过首次审核；版本号必须递增。
+
+> 注意：Chrome Web Store 的旧文档里“获取访问密钥”会要求创建 **OAuth 客户端 ID** 并走 OAuth 刷新令牌流程。本项目的发布脚本使用**服务账号 JSON**，不需要 OAuth 客户端 ID、客户端密钥或刷新令牌，可以直接跳过截图中的步骤。找不到“凭据”页面时，直接访问 <https://console.cloud.google.com/apis/credentials>，并确认页面顶部的项目已选中。
 
 ## 商店隐私表单
 
