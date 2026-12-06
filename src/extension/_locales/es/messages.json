@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Localización de nombres de buques de GameModels3D"
+  },
+  "extensionShortName": {
+    "message": "g3d nombres"
+  },
+  "extensionDescription": {
+    "message": "Corrige los nombres de buques de World of Warships y Mir Korabley en gamemodels3d.com con las localizaciones del cliente."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "GameModels3D Schiffsmamen-Lokalisierung"
+  },
+  "extensionShortName": {
+    "message": "g3d Namen"
+  },
+  "extensionDescription": {
+    "message": "Korrigiert Schiffsmamen für World of Warships und Mir Korabley auf gamemodels3d.com anhand der Spielclient-Lokalisierungen."
+  }
+}

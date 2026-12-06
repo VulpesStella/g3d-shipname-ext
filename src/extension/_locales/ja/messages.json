@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "GameModels3D 艦名ローカライズ"
+  },
+  "extensionShortName": {
+    "message": "g3d 艦名"
+  },
+  "extensionDescription": {
+    "message": "gamemodels3d.com の World of Warships / Mir Korabley の艦名を、ゲームクライアントの公式ローカライズに合わせて修正します。"
+  }
+}

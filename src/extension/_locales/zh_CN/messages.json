@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "GameModels3D 舰名本地化"
+  },
+  "extensionShortName": {
+    "message": "g3d 舰名"
+  },
+  "extensionDescription": {
+    "message": "修正 gamemodels3d.com 上 World of Warships / Mir Korabley 分支的舰名，使用游戏客户端官方译名。"
+  }
+}
