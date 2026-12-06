@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Relicensed the project under CC BY-NC-SA 4.0.
 - English short name is "g3d shipname".
+- New Metro-style logo (assets/logo/g3d-shipname-128.png) and matching
+  extension icons: #7F2AFF background, white ship glyph and white
+  "g3d-shipname" wordmark.
 - Build artifacts and the userscript identity are named g3d-shipname
   (g3d-shipname.user.js, g3d-shipname-extension.zip, package name and
   @namespace).
