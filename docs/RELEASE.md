@@ -141,6 +141,7 @@ Greasy Fork 没有上传 API，使用官方的“从 URL 导入并自动同步�
 - **publish 返回警告**：默认允许警告；设置环境变量 `CWS_BLOCK_ON_WARNINGS=true` 可让警告直接失败。
 - **Greasy Fork 未更新**：检查同步 URL、标签是否创建了新的 GitHub Release、脚本 `@version` 是否递增。
 - **首次发布后商店仍显示旧版本**：Chrome Web Store 审核需要时间，用 `fetchStatus` 或开发者后台查看状态。
+- **商店版本正在审核**：标签发布会返回 `You may not edit or publish an item that is in review.`，GitHub Release 和 Greasy Fork 同步源已经生成，不受影响；等审核结束后再发布新版本即可。
 
 ## 安全
 

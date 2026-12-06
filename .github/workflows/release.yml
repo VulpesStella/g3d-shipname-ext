@@ -97,6 +97,7 @@ jobs:
         run: node scripts/publish-cws.mjs --zip dist/g3d-shipname-extension.zip
 
       - name: Summarise release and Greasy Fork sync
+        if: ${{ always() }}
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
