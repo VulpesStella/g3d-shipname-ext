@@ -45,7 +45,7 @@ Provides the official game-client ship names for the Mir Korabley branch on [gam
 
 ## License
 
-Released under [CC BY-NC-SA 4.0](LICENSE). See [NOTICE.md](NOTICE.md) for ship-name data sources and attribution.
+Released under [CC BY-NC-SA 4.0](LICENSE). See [NOTICE.md](NOTICE.md) for ship-name data sources and attribution. See [PRIVACY.md](PRIVACY.md) for the privacy policy.
 
 ## Development
 

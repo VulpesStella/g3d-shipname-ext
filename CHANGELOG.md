@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   third-party CDNs.
 - README translations for English, German, Spanish and Japanese.
 - README credits the earlier GameModels3D ship-name correction userscript.
+- Privacy policy for the Chrome Web Store listing.
 - Localized Chrome Web Store screenshots (1280x800) with a regeneration script.
 - Automated release workflow: tagged builds publish to the Chrome Web Store
   through API v2 and create GitHub releases used as the Greasy Fork sync

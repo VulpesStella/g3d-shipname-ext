@@ -46,7 +46,7 @@
 
 ## 许可
 
-本项目以 [CC BY-NC-SA 4.0](LICENSE) 许可发布。舰名数据来源与署名见 [NOTICE.md](NOTICE.md)。
+本项目以 [CC BY-NC-SA 4.0](LICENSE) 许可发布。舰名数据来源与署名见 [NOTICE.md](NOTICE.md)。隐私政策见 [PRIVACY.md](PRIVACY.md)。
 
 ## 开发
 

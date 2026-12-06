@@ -78,6 +78,16 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 
 8. 之后每次推送 `v*` 标签都会自动上传并提交审核。审核由 Google 侧完成，自动化无法跳过首次审核；版本号必须递增。
 
+## 商店隐私表单
+
+首次提交时会在「隐私权」页填写以下内容：
+
+- **单一用途**：在 gamemodels3d.com 上把舰名显示为对应游戏客户端的官方本地化名称。插件只在该站点运行，覆盖 World of Warships、World of Warships 中国服务器和 Mir Korabley 分支；World of Warships 分支修正简体中文界面下日本、泛亚战舰的和谐名，Mir Korabley 按站点界面语言显示 Lesta 客户端译名。
+- **主机权限理由**：gamemodels3d.com 与 www.gamemodels3d.com 是同一站点的两个主机名，舰名位于页面 DOM、页面标题和页面内嵌的 `_vehicle` / `_messages` 对象中。插件需要在 document_start 注入内容脚本，并在页面主 JavaScript 环境中运行，才能在该站点渲染前替换舰名，并在 3D 查看器重绘后继续修正。插件不访问其它站点，不读取 Cookie、登录信息或表单，不发起网络请求，也不上传数据。
+- **数据使用**：勾选「网站内容」，说明只在 gamemodels3d.com 上读取页面文字和页面内嵌的舰船数据用于本地替换，不传输、不存储、不共享；其它类别不勾选。勾选全部 Limited Use 声明。
+- **远程代码**：选择「不使用远程代码」。
+- **隐私政策**：把仓库根目录的 [PRIVACY.md](../PRIVACY.md) 放到公开可访问的地址（例如公开仓库的 GitHub 页面），将 URL 填入该字段。
+
 ## 商店截图
 
 `assets/screenshots/` 下是 1280×800 的 Chrome Web Store 截图，按商店语言分别上传：

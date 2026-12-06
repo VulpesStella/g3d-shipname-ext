@@ -45,7 +45,7 @@
 
 ## ライセンス
 
-[CC BY-NC-SA 4.0](LICENSE) で公開しています。艦名データの出典と表記については [NOTICE.md](NOTICE.md) をご覧ください。
+[CC BY-NC-SA 4.0](LICENSE) で公開しています。艦名データの出典と表記については [NOTICE.md](NOTICE.md) をご覧ください。プライバシーポリシーは [PRIVACY.md](PRIVACY.md) にあります。
 
 ## 開発
 

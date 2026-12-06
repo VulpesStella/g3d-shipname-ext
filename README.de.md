@@ -45,7 +45,7 @@ Stellt die offiziellen Schiffsmamen aus dem Spielclient für den Mir-Korabley-Zw
 
 ## Lizenz
 
-Veröffentlicht unter [CC BY-NC-SA 4.0](LICENSE). Quellen und Namensnennung der Schiffsmamen stehen in [NOTICE.md](NOTICE.md).
+Veröffentlicht unter [CC BY-NC-SA 4.0](LICENSE). Quellen und Namensnennung der Schiffsmamen stehen in [NOTICE.md](NOTICE.md). Die Datenschutzerklärung steht in [PRIVACY.md](PRIVACY.md).
 
 ## Entwicklung
 

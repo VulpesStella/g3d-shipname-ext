@@ -45,7 +45,7 @@ Proporciona los nombres oficiales del cliente del juego para la rama Mir Korable
 
 ## Licencia
 
-Publicado bajo [CC BY-NC-SA 4.0](LICENSE). Las fuentes de los nombres y la atribución están en [NOTICE.md](NOTICE.md).
+Publicado bajo [CC BY-NC-SA 4.0](LICENSE). Las fuentes de los nombres y la atribución están en [NOTICE.md](NOTICE.md). Consulta la política de privacidad en [PRIVACY.md](PRIVACY.md).
 
 ## Desarrollo
 
