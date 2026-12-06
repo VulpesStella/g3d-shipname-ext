@@ -11,7 +11,7 @@
 ```bash
 pnpm install
 pnpm build-data   # 从 data/ 快照生成 src/generated/names.ts
-pnpm build        # 输出 dist/g3d-wows-zh.user.js 与 dist/extension/
+pnpm build        # 输出 dist/g3d-shipname.user.js 与 dist/extension/
 pnpm typecheck    # TypeScript 类型检查
 pnpm test         # 单元测试（jsdom）
 pnpm e2e          # 对线上页面做端到端检查（需要网络）

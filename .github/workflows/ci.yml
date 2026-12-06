@@ -44,8 +44,8 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: g3d-wows-zh
+          name: g3d-shipname
           path: |
-            dist/g3d-wows-zh.user.js
-            dist/g3d-wows-zh-extension.zip
+            dist/g3d-shipname.user.js
+            dist/g3d-shipname-extension.zip
           if-no-files-found: error

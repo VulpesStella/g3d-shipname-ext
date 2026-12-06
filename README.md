@@ -20,7 +20,7 @@
 ### 油猴脚本
 
 1. 安装 Tampermonkey 或 Violentmonkey。
-2. 把 `dist/g3d-wows-zh.user.js` 拖入浏览器，或新建脚本后粘贴文件内容。
+2. 把 `dist/g3d-shipname.user.js` 拖入浏览器，或新建脚本后粘贴文件内容。
 
 ### Chrome 扩展
 

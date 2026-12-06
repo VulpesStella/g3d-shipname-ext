@@ -16,7 +16,7 @@ import { existsSync } from 'node:fs';
 import { extractShipNames, parsePo, parsePoHeader } from './lib/po.mjs';
 
 const GITHUB_API = 'https://api.github.com';
-const USER_AGENT = 'g3d-wows-zh-data-fetcher';
+const USER_AGENT = 'g3d-shipname-data-fetcher';
 
 const SOURCES = {
   'zh-CN': { repo: 'LocalizedKorabli/Korabli-LESTA-L10N', branch: 'main' },

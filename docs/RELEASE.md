@@ -40,9 +40,9 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 - `.github/workflows/release.yml`：标签推送（或手动触发）时执行发布：
   1. 校验版本号；
   2. 类型检查、单元测试、构建扩展油猴脚本；
-  3. `pnpm package:extension` 生成 `dist/g3d-wows-zh-extension.zip`；
+  3. `pnpm package:extension` 生成 `dist/g3d-shipname-extension.zip`；
   4. 若配置了 Chrome Web Store 凭据，调用 API 上传并提交审核；
-  5. 创建 GitHub Release，附带 `g3d-wows-zh.user.js` 和 `g3d-wows-zh-extension.zip`；
+  5. 创建 GitHub Release，附带 `g3d-shipname.user.js` 和 `g3d-shipname-extension.zip`；
   6. 在 job summary 里输出 Greasy Fork 同步 URL。
 
 ## Chrome Web Store 一次性配置
@@ -57,7 +57,7 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
    ```bash
    pnpm build
    pnpm package:extension
-   # 上传 dist/g3d-wows-zh-extension.zip
+   # 上传 dist/g3d-shipname-extension.zip
    ```
 
    填写商店资料与隐私页面。扩展不收集用户数据，也不加载远程代码。
@@ -82,11 +82,11 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 
 Greasy Fork 没有上传 API，使用官方的“从 URL 导入并自动同步”：
 
-1. 先完成一次 release workflow，让 GitHub 上存在带 `g3d-wows-zh.user.js` 的 Release。
+1. 先完成一次 release workflow，让 GitHub 上存在带 `g3d-shipname.user.js` 的 Release。
 2. 登录 Greasy Fork，选择发布脚本并从 URL 导入：
 
    ```text
-   https://github.com/<owner>/<repo>/releases/latest/download/g3d-wows-zh.user.js
+   https://github.com/<owner>/<repo>/releases/latest/download/g3d-shipname.user.js
    ```
 
    这个 URL 始终指向最新 Release 中的同名附件。
@@ -101,7 +101,7 @@ Greasy Fork 没有上传 API，使用官方的“从 URL 导入并自动同步�
 
 ## 本地手动发布
 
-- Chrome Web Store：`pnpm build && pnpm package:extension`，在开发者后台手动上传 `dist/g3d-wows-zh-extension.zip` 并提交审核。
+- Chrome Web Store：`pnpm build && pnpm package:extension`，在开发者后台手动上传 `dist/g3d-shipname-extension.zip` 并提交审核。
 - Greasy Fork：在脚本管理页点击同步或上传新版本。
 
 ## 排错

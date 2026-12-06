@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 import { ZipArchive } from 'archiver';
 
 const source = 'dist/extension';
-const target = process.argv[2] ?? 'dist/g3d-wows-zh-extension.zip';
+const target = process.argv[2] ?? 'dist/g3d-shipname-extension.zip';
 
 if (!existsSync(`${source}/manifest.json`)) {
   console.error(`${source}/manifest.json not found - run \`pnpm build\` first.`);

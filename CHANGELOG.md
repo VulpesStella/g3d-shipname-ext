@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Relicensed the project under CC BY-NC-SA 4.0.
 - English short name is "g3d shipname".
+- Build artifacts and the userscript identity are named g3d-shipname
+  (g3d-shipname.user.js, g3d-shipname-extension.zip, package name and
+  @namespace).
 - Product name and description are localised in English, Simplified Chinese,
   Japanese, German and Spanish, so the multilingual Mir Korabley audience
   no longer sees a Chinese-only name.

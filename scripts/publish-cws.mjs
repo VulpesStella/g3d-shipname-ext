@@ -27,7 +27,7 @@ import { createSign } from 'node:crypto';
 const STORE_BASE = 'https://chromewebstore.googleapis.com';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SCOPE = 'https://www.googleapis.com/auth/chromewebstore';
-const DEFAULT_ZIP = 'dist/g3d-wows-zh-extension.zip';
+const DEFAULT_ZIP = 'dist/g3d-shipname-extension.zip';
 const PUBLISH_TYPES = new Set(['DEFAULT_PUBLISH', 'STAGED_PUBLISH']);
 
 const options = parseArgs(process.argv.slice(2));

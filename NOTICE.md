@@ -13,7 +13,7 @@ this project's use of the data.
 ## Project
 
 This project is licensed under CC BY-NC-SA 4.0, see LICENSE.
-Copyright (c) 2026 g3d-wows-zh contributors.
+Copyright (c) 2026 g3d-shipname contributors.
 
 ## Ship-name data
 

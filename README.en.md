@@ -19,7 +19,7 @@ Provides the official game-client ship names for the Mir Korabley branch on [gam
 ### Userscript
 
 1. Install Tampermonkey or Violentmonkey.
-2. Drag `dist/g3d-wows-zh.user.js` into the browser, or create a new script and paste its contents.
+2. Drag `dist/g3d-shipname.user.js` into the browser, or create a new script and paste its contents.
 
 ### Chrome extension
 

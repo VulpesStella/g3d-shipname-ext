@@ -1,5 +1,5 @@
 {
-  "name": "g3d-wows-zh",
+  "name": "g3d-shipname",
   "version": "0.1.0",
   "private": true,
   "description": "Ship name localisation for gamemodels3d.com World of Warships / Mir Korabley pages",
@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "node --check dist/g3d-wows-zh.user.js",
+    "check": "node --check dist/g3d-shipname.user.js",
     "package:extension": "node scripts/package-extension.mjs",
     "publish:cws": "node scripts/publish-cws.mjs"
   },

@@ -19,7 +19,7 @@ Stellt die offiziellen Schiffsmamen aus dem Spielclient für den Mir-Korabley-Zw
 ### Userscript
 
 1. Tampermonkey oder Violentmonkey installieren.
-2. `dist/g3d-wows-zh.user.js` in den Browser ziehen oder ein neues Skript anlegen und den Inhalt einfügen.
+2. `dist/g3d-shipname.user.js` in den Browser ziehen oder ein neues Skript anlegen und den Inhalt einfügen.
 
 ### Chrome-Erweiterung
 

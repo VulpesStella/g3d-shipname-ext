@@ -28,7 +28,7 @@ if (EXTENSION_MODE) {
 }
 
 async function runUserscriptChecks() {
-  const bundle = await readFile('dist/g3d-wows-zh.user.js', 'utf8');
+  const bundle = await readFile('dist/g3d-shipname.user.js', 'utf8');
   assert.ok(bundle.length > 1000, 'userscript bundle looks empty');
 
   const browser = await chromium.launch({ headless: !HEADED });

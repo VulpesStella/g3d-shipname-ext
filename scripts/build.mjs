@@ -61,14 +61,14 @@ for (const [chromeLocale, scriptLocale] of LOCALES) {
   if (chromeLocale === 'en') continue;
   meta(`@name:${scriptLocale}`, message(chromeLocale, 'extensionName'));
 }
-meta('@namespace', 'g3d-wows-zh');
+meta('@namespace', 'g3d-shipname');
 meta('@version', version);
 meta('@description', baseMessages.extensionDescription.message);
 for (const [chromeLocale, scriptLocale] of LOCALES) {
   if (chromeLocale === 'en') continue;
   meta(`@description:${scriptLocale}`, message(chromeLocale, 'extensionDescription'));
 }
-meta('@author', 'g3d-wows-zh contributors');
+meta('@author', 'g3d-shipname contributors');
 meta('@license', 'CC BY-NC-SA 4.0');
 meta('@match', 'https://gamemodels3d.com/*');
 meta('@match', 'https://www.gamemodels3d.com/*');
@@ -83,7 +83,7 @@ await mkdir('dist', { recursive: true });
 await build({
   ...common,
   entryPoints: ['src/entry/userscript.ts'],
-  outfile: 'dist/g3d-wows-zh.user.js',
+  outfile: 'dist/g3d-shipname.user.js',
   banner: { js: banner.join('\n') },
 });
 
@@ -130,7 +130,7 @@ for (const size of [16, 32, 48, 128]) {
 await cp('src/extension/_locales', `${extensionDirectory}/_locales`, { recursive: true });
 
 console.log(`\nbuilt:
-  dist/g3d-wows-zh.user.js
+  dist/g3d-shipname.user.js
   ${extensionDirectory}/ (unpacked Chrome extension)`);
 
 // ---------------------------------------------------------------------------

@@ -19,7 +19,7 @@ Proporciona los nombres oficiales del cliente del juego para la rama Mir Korable
 ### Userscript
 
 1. Instala Tampermonkey o Violentmonkey.
-2. Arrastra `dist/g3d-wows-zh.user.js` al navegador, o crea un script nuevo y pega su contenido.
+2. Arrastra `dist/g3d-shipname.user.js` al navegador, o crea un script nuevo y pega su contenido.
 
 ### Extensión de Chrome
 

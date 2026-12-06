@@ -19,7 +19,7 @@
 ### ユーザースクリプト
 
 1. Tampermonkey または Violentmonkey をインストールします。
-2. `dist/g3d-wows-zh.user.js` をブラウザにドラッグするか、新規スクリプトを作成して内容を貼り付けます。
+2. `dist/g3d-shipname.user.js` をブラウザにドラッグするか、新規スクリプトを作成して内容を貼り付けます。
 
 ### Chrome 拡張機能
 

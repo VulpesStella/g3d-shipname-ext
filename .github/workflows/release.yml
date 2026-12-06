@@ -77,7 +77,7 @@ jobs:
         if: ${{ env.CWS_SERVICE_ACCOUNT_JSON != '' && (github.event_name == 'push' || inputs.publish_chrome) }}
         env:
           CWS_EXPECTED_VERSION: ${{ inputs.tag || github.ref_name }}
-        run: node scripts/publish-cws.mjs --zip dist/g3d-wows-zh-extension.zip
+        run: node scripts/publish-cws.mjs --zip dist/g3d-shipname-extension.zip
 
       - name: Create GitHub release
         env:
@@ -86,12 +86,12 @@ jobs:
         run: |
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" \
-              dist/g3d-wows-zh.user.js \
-              dist/g3d-wows-zh-extension.zip --clobber
+              dist/g3d-shipname.user.js \
+              dist/g3d-shipname-extension.zip --clobber
           else
             gh release create "$RELEASE_TAG" \
-              dist/g3d-wows-zh.user.js \
-              dist/g3d-wows-zh-extension.zip \
+              dist/g3d-shipname.user.js \
+              dist/g3d-shipname-extension.zip \
               --title "$RELEASE_TAG" \
               --generate-notes
           fi
@@ -104,12 +104,12 @@ jobs:
             echo "## Release $RELEASE_TAG"
             echo ""
             echo "GitHub release assets:"
-            echo "- g3d-wows-zh.user.js"
-            echo "- g3d-wows-zh-extension.zip"
+            echo "- g3d-shipname.user.js"
+            echo "- g3d-shipname-extension.zip"
             echo ""
             echo "Greasy Fork sync URL (configure once in the script's sync settings):"
             echo ""
-            echo "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/g3d-wows-zh.user.js"
+            echo "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/g3d-shipname.user.js"
             echo ""
             echo "Greasy Fork updates on its next scheduled check, or immediately when its GitHub webhook is configured."
           } >> "$GITHUB_STEP_SUMMARY"
