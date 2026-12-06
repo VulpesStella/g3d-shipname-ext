@@ -22,7 +22,7 @@ pnpm package:extension  # 生成 Chrome Web Store 上传用的 zip
 pnpm publish:cws        # 上传并发布到 Chrome Web Store
 ```
 
-`pnpm build` 与 `pnpm test` 会自动执行 `build-data`。
+`pnpm typecheck`、`pnpm build` 与 `pnpm test` 会自动执行 `build-data`。
 
 自动发布流程（GitHub Actions、Chrome Web Store、Greasy Fork 同步）见 [docs/RELEASE.md](docs/RELEASE.md)。
 

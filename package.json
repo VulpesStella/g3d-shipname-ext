@@ -14,7 +14,7 @@
     "test": "node scripts/build-data.mjs && vitest run",
     "test:watch": "vitest",
     "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/build-data.mjs && tsc --noEmit",
     "check": "node --check dist/g3d-shipname.user.js",
     "package:extension": "node scripts/package-extension.mjs",
     "publish:cws": "node scripts/publish-cws.mjs",
