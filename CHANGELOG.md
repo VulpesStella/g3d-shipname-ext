@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Relicensed the project under CC BY-NC-SA 4.0.
+- Product name and description are localised in English, Simplified Chinese,
+  Japanese, German and Spanish, so the multilingual Mir Korabley audience
+  no longer sees a Chinese-only name.
 - README now targets end users; build and data-refresh instructions moved to
   CONTRIBUTING.md.
 - Documentation and userscript/extension metadata use the original game names

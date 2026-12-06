@@ -11,6 +11,15 @@
 
 Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://developer.chrome.com/docs/webstore/api/reference/rest)，API 无法创建新条目，所以首版必须在开发者后台手动上传。Greasy Fork 官方明确表示没有更新 API，只提供只读 JSON API 和需要人工确认的预填表单；脚本的“从 URL 同步”是受支持的自动化方式。
 
+## 名称与描述
+
+扩展与油猴脚本的名称、描述统一放在 `src/extension/_locales/<locale>/messages.json`：
+
+- Chrome 扩展通过 manifest 的 `__MSG_*` 占位符按浏览器语言显示名称与描述；
+- Greasy Fork 和用户脚本管理器通过生成的 `@name:xx`、`@description:xx` 元数据显示对应语言。
+
+修改后重新 `pnpm build` 即可；如果 Chrome Web Store 后台提供多语言商店详情，可填入相同文案。
+
 ## 版本与触发
 
 1. 修改 `package.json` 的 `version`（同时更新 `CHANGELOG.md`）。

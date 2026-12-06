@@ -48,6 +48,7 @@ pnpm build
 ```
 src/core/       本地化逻辑（URL/语言解析、链接与详情页修补）
 src/entry/      油猴脚本与扩展入口
+src/extension/  扩展 manifest 与 _locales 文案（多语言名称与描述）
 data/wows/      World of Warships 官方简体中文舰名
 data/lesta/     Mir Korabley 各语言舰名
 scripts/        数据抓取、合并与构建脚本
