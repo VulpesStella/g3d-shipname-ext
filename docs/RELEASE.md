@@ -39,7 +39,11 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 ## Chrome Web Store 一次性配置
 
 1. 注册 Chrome Web Store 开发者账号，并给用于发布的 Google 账号开启两步验证（API 发布的前提）。
-2. 在开发者后台创建条目，手动上传首版：
+2. 注册过程中会要求声明 **交易者 / 非交易者**（EU Digital Services Act 要求）：
+   - 本插件免费、无广告、无付费功能，也不属于发布者的职业或商业活动，按**非交易者**声明即可；商店会提示欧盟消费者相关消费者权利可能不适用。
+   - 如果以公司或商业产品发布，或者插件带收费、广告、商业推广等，应声明为**交易者**；需要提供法定名称、电话（短信验证）和地址，这些信息会公开显示在扩展的商店页面。
+   - 状态之后可以修改；但修改国家、电话、名称会触发重新验证。请如实声明。
+3. 在开发者后台创建条目，手动上传首版：
 
    ```bash
    pnpm build
@@ -48,12 +52,12 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
    ```
 
    填写商店资料与隐私页面。扩展不收集用户数据，也不加载远程代码。
-3. 在 [Google Cloud Console](https://console.cloud.google.com/) 创建项目并启用 **Chrome Web Store API**。
-4. 创建服务账号（Service Account）。按官方文档 [Use a service account](https://developer.chrome.com/docs/webstore/service-accounts) 把服务账号邮箱添加到 Chrome Web Store 开发者后台的 Account 区域。一个 publisher 只能添加一个服务账号。
-5. 获取两个 ID：
+4. 在 [Google Cloud Console](https://console.cloud.google.com/) 创建项目并启用 **Chrome Web Store API**。
+5. 创建服务账号（Service Account）。按官方文档 [Use a service account](https://developer.chrome.com/docs/webstore/service-accounts) 把服务账号邮箱添加到 Chrome Web Store 开发者后台的 Account 区域。一个 publisher 只能添加一个服务账号。
+6. 获取两个 ID：
    - **Publisher ID**：开发者后台 Publisher → Settings；
    - **Item ID**：扩展 ID（32 位），在条目 Package 页面或 `chrome://extensions` 开发者模式中查看。
-6. 下载服务账号 JSON，压缩成一行后加入 GitHub 仓库 Secrets：
+7. 下载服务账号 JSON，压缩成一行后加入 GitHub 仓库 Secrets：
 
    | 名称 | 内容 |
    | --- | --- |
@@ -63,7 +67,7 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
 
    可选：在仓库 Variables 设置 `CWS_PUBLISH_TYPE` 为 `STAGED_PUBLISH`，审核通过后先在后台暂存、再手动发布；默认 `DEFAULT_PUBLISH` 审核通过后直接上线。
 
-7. 之后每次推送 `v*` 标签都会自动上传并提交审核。审核由 Google 侧完成，自动化无法跳过首次审核；版本号必须递增。
+8. 之后每次推送 `v*` 标签都会自动上传并提交审核。审核由 Google 侧完成，自动化无法跳过首次审核；版本号必须递增。
 
 ## Greasy Fork 一次性配置
 
