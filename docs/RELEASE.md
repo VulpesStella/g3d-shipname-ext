@@ -41,9 +41,11 @@ Chrome Web Store 的自动化基于官方 [Chrome Web Store API v2](https://deve
   1. 校验版本号；
   2. 类型检查、单元测试、构建扩展油猴脚本；
   3. `pnpm package:extension` 生成 `dist/g3d-shipname-extension.zip`；
-  4. 若配置了 Chrome Web Store 凭据，调用 API 上传并提交审核；
-  5. 创建 GitHub Release，附带 `g3d-shipname.user.js` 和 `g3d-shipname-extension.zip`；
+  4. 创建 GitHub Release，附带 `g3d-shipname.user.js` 和 `g3d-shipname-extension.zip`；
+  5. 若配置了 Chrome Web Store 凭据，调用 API 上传并提交审核；
   6. 在 job summary 里输出 Greasy Fork 同步 URL。
+
+  先创建 Release 再发布到商店，这样即使商店发布失败，Greasy Fork 的同步源也已经就绪。
 
 ## Chrome Web Store 一次性配置
 
