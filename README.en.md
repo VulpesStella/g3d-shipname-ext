@@ -12,6 +12,7 @@ Provides the official game-client ship names for the Mir Korabley branch on [gam
 
 - Fixes names that were wrongly taken from World of Warships for Lesta ship indexes (`Tōgasa G` → `HND Raijū`) and fills in names the site does not translate.
 - Names in Simplified Chinese, Traditional Chinese, English, German, Spanish and Japanese, following the site language.
+- Includes Mir Korabley Public Test ship names (Joffre, Tonnerre, Foudre, Hijiri, Qingdi) for the test-server pages.
 - Covers ship lists, vehicle details, changelogs and site search; names stay correct after the 3D viewer re-renders.
 
 ## Installation

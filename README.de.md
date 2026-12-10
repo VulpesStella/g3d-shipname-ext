@@ -12,6 +12,7 @@ Stellt die offiziellen Schiffsmamen aus dem Spielclient für den Mir-Korabley-Zw
 
 - Korrigiert Namen, die für Lesta-Schiffsindizes fälschlich aus World of Warships übernommen wurden (`Tōgasa G` → `HND Raijū`), und ergänzt Namen, die die Seite nicht übersetzt.
 - Namen auf Vereinfachtem Chinesisch, Traditionellem Chinesisch, Englisch, Deutsch, Spanisch und Japanisch, abhängig von der Sprache der Seite.
+- Enthält Schiffsmamen aus dem Mir Korabley Public Test (Joffre, Tonnerre, Foudre, Hijiri, Qingdi) für die Testserver-Seiten.
 - Gilt für Schiffslisten, Fahrzeugdetails, Changelog und Seitensuche; die Namen bleiben auch nach dem erneuten Rendern des 3D-Viewers korrekt.
 
 ## Installation

@@ -13,6 +13,7 @@
 - World of Warships 与国服分支：简体中文界面下修正日本、泛亚战舰的国服和谐名（`鲸` → `大和`、`沈安` → `沈阳`）。
 - Mir Korabley：按 Lesta 客户端的战舰索引修正错误套用的 WoWs 舰名（`鳝 (金)` → `HND雷兽`），并补全站点未翻译的舰名。
 - Mir Korabley 支持简体中文、繁体中文、英语、德语、西班牙语、日语，跟随站点界面语言。
+- 已包含 Mir Korabley Public Test 客户端的新舰名（Joffre、Tonnerre、Foudre、Hijiri、Qingdi），测试服页面可直接显示对应译名。
 - 覆盖战舰列表、战舰详情、更新日志和站内搜索结果；3D 查看器重新渲染后舰名仍保持正确。
 
 ## 安装

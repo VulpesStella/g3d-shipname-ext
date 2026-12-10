@@ -12,6 +12,7 @@ Proporciona los nombres oficiales del cliente del juego para la rama Mir Korable
 
 - Corrige los nombres tomados por error de World of Warships para los índices de buques de Lesta (`Tōgasa G` → `HND Raijū`) y completa los nombres que el sitio no traduce.
 - Nombres en chino simplificado, chino tradicional, inglés, alemán, español y japonés, según el idioma de la interfaz del sitio.
+- Incluye nombres de buques de Mir Korabley Public Test (Joffre, Tonnerre, Foudre, Hijiri, Qingdi) para las páginas del servidor de pruebas.
 - Cubre listas de buques, fichas de vehículos, registro de cambios y la búsqueda del sitio; los nombres siguen siendo correctos tras volver a renderizar el visor 3D.
 
 ## Instalación
