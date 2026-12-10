@@ -7,7 +7,24 @@
  "gameVersion": "26.12",
  "commit": "06f2073f3f8b",
  "license": "All rights reserved",
- "fetchedAt": "2026-12-05",
+ "fetchedAt": "2026-12-10",
+ "publicTest": {
+  "source": "LocalizedKorabli/Korabli-L10n-CHT-PublicTest",
+  "sourceUrl": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest",
+  "version": "8875232.0",
+  "gameVersion": "27.1",
+  "commit": "97d1aa37bf17",
+  "license": "All rights reserved",
+  "fetchedAt": "2026-12-10",
+  "added": [
+   "pfsa106",
+   "pfsa108",
+   "pfsa110",
+   "pjsc539",
+   "pzsb569"
+  ],
+  "changed": []
+ },
  "names": {
   "pasa002": "博格-old",
   "pasa004": "蘭利-old",
@@ -1217,6 +1234,11 @@
   "pzsd598": "洛陽B",
   "pzsd610": "黃龍船",
   "pzsd718": "衝撞跳跳",
-  "pzss508": "帕索帕蒂"
+  "pzss508": "帕索帕蒂",
+  "pfsa106": "霞飛",
+  "pfsa108": "怒雷",
+  "pfsa110": "驚雷",
+  "pjsc539": "聖",
+  "pzsb569": "青帝"
  }
 }

@@ -7,7 +7,24 @@
  "gameVersion": "26.12",
  "commit": "598a8294f04d",
  "license": "No license file in repository",
- "fetchedAt": "2026-12-05",
+ "fetchedAt": "2026-12-10",
+ "publicTest": {
+  "source": "LocalizedKorabli/Korabli-I18n-DE-PT",
+  "sourceUrl": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT",
+  "version": "8875232.0",
+  "gameVersion": "27.1",
+  "commit": "3cb3867671a5",
+  "license": "GPL",
+  "fetchedAt": "2026-12-10",
+  "added": [
+   "pfsa106",
+   "pfsa108",
+   "pfsa110",
+   "pjsc539",
+   "pzsb569"
+  ],
+  "changed": []
+ },
  "names": {
   "pasa002": "Bogue (alt)",
   "pasa004": "Langley (alt)",
@@ -1217,6 +1234,11 @@
   "pzsd598": "Loyang B",
   "pzsd610": "Huang Long Chuan",
   "pzsd718": "Ship Smasha",
-  "pzss508": "Pasopati"
+  "pzss508": "Pasopati",
+  "pfsa106": "Joffre",
+  "pfsa108": "Tonnerre",
+  "pfsa110": "Foudre",
+  "pjsc539": "Hijiri",
+  "pzsb569": "Qingdi"
  }
 }

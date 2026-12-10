@@ -12,7 +12,13 @@ const BASE = 'https://gamemodels3d.com';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 const LANGUAGES = ['en', 'zh-cn', 'ja'];
-const BRANCHES = ['worldofwarships', 'mirkorabley', 'wows_china'];
+const TARGETS = [
+  { branch: 'worldofwarships', test: false },
+  { branch: 'worldofwarships', test: true },
+  { branch: 'mirkorabley', test: false },
+  { branch: 'mirkorabley', test: true },
+  { branch: 'wows_china', test: false },
+];
 const NATIONS = [
   'commonwealth',
   'europe',
@@ -91,20 +97,20 @@ async function mapLimit(items, limit, callback) {
 }
 
 const branches = {};
-for (const branch of BRANCHES) branches[branch] = {};
+for (const { branch } of TARGETS) branches[branch] = {};
 
 const jobs = [];
-for (const branch of BRANCHES) {
+for (const target of TARGETS) {
   for (const language of LANGUAGES) {
-    for (const nation of NATIONS) jobs.push({ branch, language, page: `nation/${nation}` });
-    for (const classId of CLASSES) jobs.push({ branch, language, page: `class/${classId}` });
+    for (const nation of NATIONS) jobs.push({ ...target, language, page: `nation/${nation}` });
+    for (const classId of CLASSES) jobs.push({ ...target, language, page: `class/${classId}` });
   }
 }
 
 console.log(`fetching ${jobs.length} catalogue pages...`);
 let pageCount = 0;
 await mapLimit(jobs, 6, async (job) => {
-  const url = `${BASE}/${job.language}/games/${job.branch}/${job.page}`;
+  const url = `${BASE}/${job.language}/games/${job.branch}${job.test ? '/test' : ''}/${job.page}`;
   let html;
   try {
     html = await fetchText(url);
@@ -114,7 +120,8 @@ await mapLimit(jobs, 6, async (job) => {
   }
   pageCount += 1;
   for (const [id, vehicle] of parseVehicles(html)) {
-    const entry = (branches[job.branch][id] ??= { en: null, siteZh: null, siteJa: null, classes: vehicle.classes });
+    const entry = (branches[job.branch][id] ??= { en: null, siteZh: null, siteJa: null, classes: vehicle.classes, onTest: false });
+    if (job.test) entry.onTest = true;
     if (job.language === 'en' && entry.en === null) entry.en = vehicle.name;
     if (job.language === 'zh-cn' && entry.siteZh === null) entry.siteZh = vehicle.name;
     if (job.language === 'ja' && entry.siteJa === null) entry.siteJa = vehicle.name;
@@ -132,7 +139,7 @@ const output = {
   source: 'https://gamemodels3d.com',
   fetchedAt: new Date().toISOString(),
   description:
-    'Vehicle catalogue scrape used only for coverage checks (ids and names as shown by the site at fetch time).',
+    'Vehicle catalogue scrape (live and Public Test branches) used only for coverage checks; ids and names as shown by the site at fetch time.',
   branches,
 };
 

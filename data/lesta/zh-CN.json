@@ -7,7 +7,24 @@
  "gameVersion": "26.12",
  "commit": "5b636c392d0d",
  "license": "CC BY-NC-SA 4.0",
- "fetchedAt": "2026-12-05",
+ "fetchedAt": "2026-12-10",
+ "publicTest": {
+  "source": "LocalizedKorabli/Korabli-LESTA-L10N-PublicTest",
+  "sourceUrl": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest",
+  "version": "8875232.0",
+  "gameVersion": "27.1",
+  "commit": "ab1ee20b173b",
+  "license": "GPL",
+  "fetchedAt": "2026-12-10",
+  "added": [
+   "pfsa106",
+   "pfsa108",
+   "pfsa110",
+   "pjsc539",
+   "pzsb569"
+  ],
+  "changed": []
+ },
  "names": {
   "pasa002": "博格（旧）",
   "pasa004": "兰利（旧）",
@@ -1217,6 +1234,11 @@
   "pzsd598": "洛阳B",
   "pzsd610": "黄龙船",
   "pzsd718": "冲撞跳跳",
-  "pzss508": "帕索帕蒂"
+  "pzss508": "帕索帕蒂",
+  "pfsa106": "霞飞",
+  "pfsa108": "怒雷",
+  "pfsa110": "惊雷",
+  "pjsc539": "圣",
+  "pzsb569": "青帝"
  }
 }

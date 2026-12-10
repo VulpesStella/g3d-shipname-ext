@@ -83,7 +83,9 @@ async function loadJson(folder, language) {
   if (count === 0) problem(`${path}: no ship names`);
   console.log(
     `- ${folder}/${language}: ${count} names` +
-      (json.gameVersion ? ` (game ${json.gameVersion})` : '') +
+      (json.gameVersion
+        ? ` (game ${json.gameVersion}${json.publicTest?.gameVersion ? `, PT ${json.publicTest.gameVersion}` : ''})`
+        : '') +
       (json.version ? ` (l10n ${json.version})` : ''),
   );
   return { ...json, names };

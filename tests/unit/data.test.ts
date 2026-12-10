@@ -31,6 +31,21 @@ describe('generated name bundle', () => {
     expect(NAMES.mirkorabley?.['en']?.['pjsb910']).toBe('HND Raijū');
   });
 
+  it('includes Public Test ship names in every Mir Korabley language', () => {
+    const expected: Record<string, Record<TargetLanguage, string>> = {
+      pfsa106: { 'zh-CN': '霞飞', 'zh-TW': '霞飛', en: 'Joffre', de: 'Joffre', es: 'Joffre', ja: 'Joffre' },
+      pfsa108: { 'zh-CN': '怒雷', 'zh-TW': '怒雷', en: 'Tonnerre', de: 'Tonnerre', es: 'Tonnerre', ja: 'Tonnerre' },
+      pfsa110: { 'zh-CN': '惊雷', 'zh-TW': '驚雷', en: 'Foudre', de: 'Foudre', es: 'Foudre', ja: 'Foudre' },
+      pjsc539: { 'zh-CN': '圣', 'zh-TW': '聖', en: 'Hijiri', de: 'Hijiri', es: 'Hijiri', ja: '聖' },
+      pzsb569: { 'zh-CN': '青帝', 'zh-TW': '青帝', en: 'Qingdi', de: 'Qingdi', es: 'Qingdi', ja: 'Qingdi' },
+    };
+    for (const [id, names] of Object.entries(expected)) {
+      for (const language of LESTA_LANGUAGES) {
+        expect(NAMES.mirkorabley?.[language]?.[id], `${language}/${id}`).toBe(names[language]);
+      }
+    }
+  });
+
   it('has no obvious data corruption and has plausible sizes', () => {
     for (const branch of ['worldofwarships', 'mirkorabley'] as const) {
       const languages = NAMES[branch] ?? {};
